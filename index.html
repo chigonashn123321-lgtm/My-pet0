@@ -1,0 +1,2655 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skillset — Ежедневник, Заметки, Калькулятор и 50 Питомцев</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap');
+
+    /* ---------- 8 тем оформления + пользовательский акцент ---------- */
+    :root,
+    [data-theme="light"] {
+      --bg-canvas: #EDEDEF;
+      --bg-sidebar: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #FAFAFB;
+      --bg-input: #F4F4F6;
+      --bg-pill: #ECECEF;
+      --bg-dark-card: #1B1B1E;
+      --bg-accent: #84848A;
+      --bg-accent-hover: #717177;
+      --bg-primary-btn: #1C1C1F;
+      --bg-primary-btn-hover: #323238;
+      --text-primary: #18181B;
+      --text-secondary: #71717A;
+      --text-muted: #A1A1AA;
+      --text-on-dark: #FFFFFF;
+      --text-on-primary: #FFFFFF;
+      --border-soft: #E8E8EC;
+      --bar-fill: #202024;
+      --bar-stripe: rgba(255, 255, 255, 0.06);
+      --bar-selected: #84848A;
+      --ring-track: #E4E4E7;
+      --ring-stroke: #7E7E85;
+      --nav-active-bg: #F4F4F6;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #111113;
+      --bg-sidebar: #18181B;
+      --bg-card: #1E1E22;
+      --bg-card-subtle: #25252A;
+      --bg-input: #27272C;
+      --bg-pill: #2A2A30;
+      --bg-dark-card: #2A2A30;
+      --bg-accent: #71717A;
+      --bg-accent-hover: #84848E;
+      --bg-primary-btn: #F4F4F5;
+      --bg-primary-btn-hover: #E4E4E7;
+      --text-primary: #F4F4F5;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --text-on-dark: #FFFFFF;
+      --text-on-primary: #18181B;
+      --border-soft: #2C2C32;
+      --bar-fill: #3A3A42;
+      --bar-stripe: rgba(255, 255, 255, 0.08);
+      --bar-selected: #D4D4D8;
+      --ring-track: #323238;
+      --ring-stroke: #D4D4D8;
+      --nav-active-bg: #27272C;
+    }
+
+    [data-theme="indigo"] {
+      --bg-canvas: #EEF0F6;
+      --bg-sidebar: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #F7F8FC;
+      --bg-input: #F1F3F9;
+      --bg-pill: #E6E9F4;
+      --bg-dark-card: #1E1F36;
+      --bg-accent: #5C6299;
+      --bg-accent-hover: #4A4F82;
+      --bg-primary-btn: #25274D;
+      --bg-primary-btn-hover: #34376A;
+      --text-primary: #1A1B2E;
+      --text-secondary: #646885;
+      --text-muted: #9498B3;
+      --text-on-dark: #FFFFFF;
+      --text-on-primary: #FFFFFF;
+      --border-soft: #E3E6F0;
+      --bar-fill: #25274D;
+      --bar-stripe: rgba(255, 255, 255, 0.08);
+      --bar-selected: #666DB0;
+      --ring-track: #E2E5F2;
+      --ring-stroke: #5C6299;
+      --nav-active-bg: #F0F2FA;
+    }
+
+    [data-theme="sand"] {
+      --bg-canvas: #EFECE6;
+      --bg-sidebar: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #F7F5F0;
+      --bg-input: #F2EFE9;
+      --bg-pill: #EAE5DC;
+      --bg-dark-card: #2A2520;
+      --bg-accent: #8C7B6B;
+      --bg-accent-hover: #756556;
+      --bg-primary-btn: #2A2520;
+      --bg-primary-btn-hover: #403830;
+      --text-primary: #231F1B;
+      --text-secondary: #78716A;
+      --text-muted: #A69E95;
+      --text-on-dark: #FFFFFF;
+      --text-on-primary: #FFFFFF;
+      --border-soft: #E6E0D6;
+      --bar-fill: #332D27;
+      --bar-stripe: rgba(255, 255, 255, 0.07);
+      --bar-selected: #998775;
+      --ring-track: #E8E2D8;
+      --ring-stroke: #8C7B6B;
+      --nav-active-bg: #EFECE6;
+    }
+
+    [data-theme="matcha"] {
+      --bg-canvas: #EBF2EE;
+      --bg-sidebar: #F9FCFA;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #F4F9F6;
+      --bg-input: #ECF3EF;
+      --bg-pill: #E1ECE6;
+      --bg-dark-card: #162B22;
+      --bg-accent: #4A7C64;
+      --bg-accent-hover: #3B6651;
+      --bg-primary-btn: #1B362A;
+      --bg-primary-btn-hover: #284D3D;
+      --text-primary: #15241D;
+      --text-secondary: #5B7266;
+      --text-muted: #8FA69A;
+      --text-on-dark: #FFFFFF;
+      --text-on-primary: #FFFFFF;
+      --border-soft: #DCE7E0;
+      --bar-fill: #1D3A2D;
+      --bar-stripe: rgba(255, 255, 255, 0.08);
+      --bar-selected: #558C72;
+      --ring-track: #DCE8E1;
+      --ring-stroke: #4A7C64;
+      --nav-active-bg: #E7F0EB;
+    }
+
+    [data-theme="sakura"] {
+      --bg-canvas: #F6EEF1;
+      --bg-sidebar: #FFFBFD;
+      --bg-card: #FFFFFF;
+      --bg-card-subtle: #FBF5F7;
+      --bg-input: #F5EAEE;
+      --bg-pill: #EFE0E6;
+      --bg-dark-card: #2E1A22;
+      --bg-accent: #B5657F;
+      --bg-accent-hover: #9C526B;
+      --bg-primary-btn: #3B202B;
+      --bg-primary-btn-hover: #522D3C;
+      --text-primary: #2B1920;
+      --text-secondary: #7D5E6A;
+      --text-muted: #AE939D;
+      --text-on-dark: #FFFFFF;
+      --text-on-primary: #FFFFFF;
+      --border-soft: #ECDCE2;
+      --bar-fill: #3B202B;
+      --bar-stripe: rgba(255, 255, 255, 0.08);
+      --bar-selected: #C2748D;
+      --ring-track: #EEDCE2;
+      --ring-stroke: #B5657F;
+      --nav-active-bg: #F4E7EC;
+    }
+
+    [data-theme="ocean"] {
+      --bg-canvas: #0D1520;
+      --bg-sidebar: #111C2B;
+      --bg-card: #162436;
+      --bg-card-subtle: #1C2D42;
+      --bg-input: #1E3148;
+      --bg-pill: #233852;
+      --bg-dark-card: #0A111A;
+      --bg-accent: #3B82F6;
+      --bg-accent-hover: #2563EB;
+      --bg-primary-btn: #3B82F6;
+      --bg-primary-btn-hover: #2563EB;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --text-on-dark: #FFFFFF;
+      --text-on-primary: #FFFFFF;
+      --border-soft: #24364E;
+      --bar-fill: #274161;
+      --bar-stripe: rgba(255, 255, 255, 0.08);
+      --bar-selected: #60A5FA;
+      --ring-track: #243852;
+      --ring-stroke: #60A5FA;
+      --nav-active-bg: #1D3048;
+    }
+
+    [data-theme="lavender"] {
+      --bg-canvas: #13111C;
+      --bg-sidebar: #1A1726;
+      --bg-card: #211D30;
+      --bg-card-subtle: #28233A;
+      --bg-input: #2C2740;
+      --bg-pill: #342E4C;
+      --bg-dark-card: #100D18;
+      --bg-accent: #8B6BFF;
+      --bg-accent-hover: #7653FA;
+      --bg-primary-btn: #8B6BFF;
+      --bg-primary-btn-hover: #7653FA;
+      --text-primary: #F5F3FF;
+      --text-secondary: #B4ACD0;
+      --text-muted: #7C739B;
+      --text-on-dark: #FFFFFF;
+      --text-on-primary: #FFFFFF;
+      --border-soft: #312B47;
+      --bar-fill: #3A3354;
+      --bar-stripe: rgba(255, 255, 255, 0.08);
+      --bar-selected: #A78BFA;
+      --ring-track: #352F4D;
+      --ring-stroke: #A78BFA;
+      --nav-active-bg: #2B2640;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      margin: 0;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .brand-font { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; letter-spacing: -0.04em; }
+    .surface-sidebar { background-color: var(--bg-sidebar); border-color: var(--border-soft); }
+    .surface-card { background-color: var(--bg-card); border-color: var(--border-soft); }
+    .surface-subtle { background-color: var(--bg-card-subtle); border-color: var(--border-soft); }
+    .surface-input { background-color: var(--bg-input); color: var(--text-primary); }
+    .surface-pill { background-color: var(--bg-pill); color: var(--text-primary); }
+    .text-main { color: var(--text-primary); }
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+
+    .dark-sheen-card {
+      background:
+        linear-gradient(125deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.01) 38%, rgba(255,255,255,0.06) 55%, rgba(255,255,255,0.0) 100%),
+        var(--bg-dark-card);
+      color: var(--text-on-dark);
+    }
+
+    .btn-primary {
+      background-color: var(--bg-primary-btn);
+      color: var(--text-on-primary);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { background-color: var(--bg-primary-btn-hover); }
+
+    .btn-accent {
+      background-color: var(--bg-accent);
+      color: #FFFFFF;
+      transition: background-color 0.15s ease;
+    }
+    .btn-accent:hover { background-color: var(--bg-accent-hover); }
+
+    .nav-item { color: var(--text-secondary); transition: background-color 0.15s ease, color 0.15s ease; }
+    .nav-item:hover { background-color: var(--nav-active-bg); color: var(--text-primary); }
+    .nav-item-active { background-color: var(--nav-active-bg); color: var(--text-primary); font-weight: 600; }
+
+    .bar-striped {
+      background-color: var(--bar-fill);
+      background-image: repeating-linear-gradient(
+        -52deg,
+        var(--bar-stripe) 0px,
+        var(--bar-stripe) 9px,
+        transparent 9px,
+        transparent 20px
+      );
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, transform 0.2s ease;
+    }
+    .bar-striped:hover { transform: translateY(-2px); opacity: 0.92; }
+
+    .bar-selected {
+      background-color: var(--bar-selected);
+      background-image: none;
+      transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, transform 0.2s ease;
+    }
+    .bar-selected:hover { transform: translateY(-2px); }
+
+    .ring-progress {
+      transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    .calc-key { transition: transform 0.08s ease, background-color 0.15s ease; }
+    .calc-key:active { transform: scale(0.95); }
+
+    /* Анимации питомца */
+    @keyframes petFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes petBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-16px) scale(1.06); }
+      65% { transform: translateY(0) scale(0.96); }
+    }
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-44px) scale(1.25); }
+    }
+    .pet-idle { animation: petFloat 2.8s ease-in-out infinite; }
+    .pet-jump { animation: petBounce 0.55s ease-in-out; }
+    .fx-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUpFade 0.95s ease-out forwards;
+      font-size: 22px;
+      user-select: none;
+    }
+
+    /* Фоны комнаты питомца */
+    .room-classic { background: linear-gradient(135deg, #27272A 0%, #18181B 100%); }
+    .room-tropics { background: linear-gradient(135deg, #0F3D2E 0%, #1C5D43 55%, #0B251C 100%); }
+    .room-space { background: radial-gradient(circle at 30% 20%, #312E81 0%, #0F172A 65%, #020617 100%); }
+    .room-cozy { background: linear-gradient(135deg, #4A3525 0%, #2C1E14 100%); }
+    .room-sakura { background: linear-gradient(135deg, #5B233C 0%, #2E1422 100%); }
+    .room-neon { background: linear-gradient(135deg, #1E1B4B 0%, #4C1D95 55%, #0F172A 100%); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen overflow-x-hidden">
+  <!-- Подложка мобильного меню -->
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 hidden lg:hidden"></div>
+
+  <div class="min-h-screen flex">
+    <!-- Левое меню -->
+    <aside id="sidebar" class="surface-sidebar fixed lg:sticky top-0 left-0 z-40 h-screen w-[238px] shrink-0 border-r flex flex-col justify-between px-4 py-6 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between px-2 mb-7">
+          <button id="brandHomeBtn" type="button" class="brand-font text-[25px] font-extrabold text-main leading-none tracking-tight cursor-pointer focus:outline-none">
+            Skillset
+          </button>
+          <button id="closeSidebarBtn" type="button" class="lg:hidden p-1.5 rounded-lg text-sec hover:opacity-80" aria-label="Закрыть меню">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="space-y-1.5" aria-label="Основная навигация">
+          <button type="button" data-nav="dashboard" class="nav-btn nav-item nav-item-active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] cursor-pointer">
+            <i data-lucide="layout-dashboard" class="w-[18px] h-[18px] shrink-0"></i>
+            <span>Обзор</span>
+          </button>
+
+          <button type="button" data-nav="planner" class="nav-btn nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[14px] cursor-pointer">
+            <span class="flex items-center gap-3">
+              <i data-lucide="check-square" class="w-[18px] h-[18px] shrink-0"></i>
+              <span>Ежедневник</span>
+            </span>
+            <span id="sidebarTaskBadge" class="text-[11px] px-2 py-0.5 rounded-full surface-pill font-medium">0</span>
+          </button>
+
+          <button type="button" data-nav="notes" class="nav-btn nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[14px] cursor-pointer">
+            <span class="flex items-center gap-3">
+              <i data-lucide="sticky-note" class="w-[18px] h-[18px] shrink-0"></i>
+              <span>Заметки</span>
+            </span>
+            <span id="sidebarNotesBadge" class="text-[11px] px-2 py-0.5 rounded-full surface-pill font-medium">0</span>
+          </button>
+
+          <button type="button" data-nav="calculator" class="nav-btn nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[14px] cursor-pointer">
+            <i data-lucide="calculator" class="w-[18px] h-[18px] shrink-0"></i>
+            <span>Калькулятор</span>
+          </button>
+
+          <button type="button" data-nav="pet" class="nav-btn nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[14px] cursor-pointer">
+            <span class="flex items-center gap-3">
+              <i data-lucide="paw-print" class="w-[18px] h-[18px] shrink-0"></i>
+              <span>Питомец</span>
+            </span>
+            <span id="sidebarPetBadge" class="text-[11px] px-2 py-0.5 rounded-full surface-pill font-medium">Ур. 1</span>
+          </button>
+        </nav>
+
+        <!-- Тёмная карточка смены темы -->
+        <div class="mt-7 dark-sheen-card rounded-2xl p-4 text-center shadow-sm">
+          <h3 class="text-[14px] font-semibold tracking-tight">Оформление</h3>
+          <p id="sidebarThemeDesc" class="mt-1.5 text-[11px] leading-relaxed text-zinc-300/90">
+            Активна светлая монохромная тема
+          </p>
+          <button id="openThemeModalBtn" type="button" class="mt-4 w-full py-2 px-4 rounded-xl bg-white/20 hover:bg-white/30 text-white text-[13px] font-medium transition cursor-pointer">
+            Сменить тему
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 mt-6 border-t space-y-1" style="border-color: var(--border-soft);">
+        <button id="quickThemeCycleBtn" type="button" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[14px] cursor-pointer">
+          <i id="quickThemeIcon" data-lucide="moon" class="w-[18px] h-[18px] shrink-0"></i>
+          <span id="quickThemeLabel">Тёмная тема</span>
+        </button>
+        <button id="resetDemoBtn" type="button" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[14px] cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-[18px] h-[18px] shrink-0"></i>
+          <span>Сбросить демо</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Правая рабочая область -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Верхняя шапка -->
+      <header class="px-4 sm:px-7 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button id="openSidebarBtn" type="button" class="lg:hidden p-2 rounded-xl surface-card text-main shadow-xs cursor-pointer" aria-label="Открыть меню">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <h1 id="pageTitle" class="text-[22px] sm:text-[24px] font-medium text-main tracking-tight">Обзор</h1>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5 ml-auto">
+          <div class="relative w-40 sm:w-60 md:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-mut absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="globalSearch"
+              type="text"
+              placeholder="Поиск задач и заметок..."
+              class="surface-card text-main w-full rounded-full pl-9 pr-8 py-2 text-[13px] placeholder:opacity-60 border border-transparent focus:outline-none shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition"
+            />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-mut hover:text-main cursor-pointer" aria-label="Очистить поиск">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <button id="headerPetBtn" type="button" class="h-9 px-3 rounded-full surface-card flex items-center gap-1.5 text-main shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:opacity-85 transition cursor-pointer text-[12px] font-medium" title="Открыть питомца">
+            <i data-lucide="paw-print" class="w-4 h-4"></i>
+            <span id="headerCoinsLabel">120</span>
+          </button>
+
+          <button id="headerThemeBtn" type="button" class="w-9 h-9 rounded-full surface-card flex items-center justify-center text-main shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:opacity-85 transition cursor-pointer" title="Выбрать тему" aria-label="Выбрать тему">
+            <i data-lucide="palette" class="w-[17px] h-[17px]"></i>
+          </button>
+
+          <button id="headerCalcBtn" type="button" class="w-9 h-9 rounded-full surface-card flex items-center justify-center text-main shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:opacity-85 transition cursor-pointer" title="Калькулятор" aria-label="Открыть калькулятор">
+            <i data-lucide="calculator" class="w-[17px] h-[17px]"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Основной контент -->
+      <main class="flex-1 px-4 sm:px-7 pb-8">
+        <!-- ===================== 1. ОБЗОР ===================== -->
+        <section id="view-dashboard" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-end gap-2">
+            <div class="inline-flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-dash-filter="all" class="dash-filter-btn px-4 py-1.5 rounded-full text-[13px] font-medium btn-accent shadow-xs cursor-pointer">Все задачи</button>
+              <button type="button" data-dash-filter="active" class="dash-filter-btn px-4 py-1.5 rounded-full text-[13px] font-medium surface-card text-sec hover:text-main transition shadow-[0_1px_2px_rgba(0,0,0,0.03)] cursor-pointer">В работе</button>
+              <button type="button" data-dash-filter="done" class="dash-filter-btn px-4 py-1.5 rounded-full text-[13px] font-medium surface-card text-sec hover:text-main transition shadow-[0_1px_2px_rgba(0,0,0,0.03)] cursor-pointer">Выполнено</button>
+            </div>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full surface-card text-[13px] text-sec shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-mut"></i>
+              <span id="headerDateBadge">7 дек 2026</span>
+            </div>
+          </div>
+
+          <!-- 4 карточки KPI -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="dark-sheen-card rounded-2xl p-5 shadow-sm flex flex-col justify-between min-h-[124px]">
+              <p class="text-[13px] text-zinc-300">Выполнено задач</p>
+              <p id="kpiCompleted" class="text-[28px] font-semibold tracking-tight mt-2">0 / 0</p>
+              <div class="flex items-center gap-1.5 mt-2 text-[12px]">
+                <span id="kpiCompletedPct" class="inline-flex items-center gap-1 text-emerald-400 font-medium">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> 0%
+                </span>
+                <span class="text-zinc-400">прогресс дня</span>
+              </div>
+            </div>
+
+            <div class="surface-card rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between min-h-[124px]">
+              <p class="text-[13px] text-sec">Осталось на сегодня</p>
+              <p id="kpiRemaining" class="text-[28px] font-semibold text-main tracking-tight mt-2">0</p>
+              <div class="flex items-center gap-1.5 mt-2 text-[12px]">
+                <span id="kpiHighPriority" class="text-sec font-medium">Важных: 0</span>
+              </div>
+            </div>
+
+            <div class="surface-card rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between min-h-[124px]">
+              <p class="text-[13px] text-sec">Всего заметок</p>
+              <p id="kpiNotesCount" class="text-[28px] font-semibold text-main tracking-tight mt-2">0</p>
+              <div class="flex items-center gap-1.5 mt-2 text-[12px]">
+                <span id="kpiPinnedNotes" class="text-emerald-600 font-medium">Закреплено: 0</span>
+              </div>
+            </div>
+
+            <button id="kpiPetCardBtn" type="button" class="surface-card rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between min-h-[124px] text-left hover:opacity-90 transition cursor-pointer">
+              <div class="flex items-center justify-between w-full gap-1">
+                <p class="text-[13px] text-sec truncate">Питомец · <span id="kpiPetName">Моти</span></p>
+                <span id="kpiPetMoodBadge" class="text-[11px] px-2 py-0.5 rounded-full surface-pill shrink-0">Бодрый</span>
+              </div>
+              <p id="kpiPetLevel" class="text-[28px] font-semibold text-main tracking-tight mt-2">Ур. 1</p>
+              <div class="flex items-center justify-between w-full mt-2 text-[12px]">
+                <span id="kpiPetCoins" class="text-emerald-600 font-medium">120 лакомств</span>
+                <span id="kpiCalcCount" class="text-mut">Расчётов: 0</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Средний ряд -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 surface-card rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-[16px] font-medium text-main">Выполнение задач по дням</h2>
+                  <p id="chartSelectedCaption" class="text-[12px] text-mut mt-0.5">Пн · выполнено задач: 3</p>
+                </div>
+                <button id="openPlannerFromChart" type="button" class="w-8 h-8 rounded-full surface-pill hover:opacity-80 flex items-center justify-center transition cursor-pointer" title="Открыть ежедневник" aria-label="Открыть ежедневник">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="relative flex items-end gap-3 sm:gap-5 pt-4 pb-1 h-[220px]">
+                <div class="flex flex-col justify-between h-[180px] text-[12px] text-mut pr-1 select-none shrink-0 text-right w-7">
+                  <span>10</span>
+                  <span>8</span>
+                  <span>6</span>
+                  <span>4</span>
+                  <span>2</span>
+                  <span>0</span>
+                </div>
+                <div id="activityBarsContainer" class="flex-1 flex items-end justify-around h-[180px] gap-2 sm:gap-4 relative"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-center justify-between px-2 mb-5">
+                  <button id="calPrevBtn" type="button" class="w-7 h-7 rounded-full hover:opacity-75 surface-pill flex items-center justify-center transition cursor-pointer" aria-label="Предыдущие дни">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                  </button>
+                  <h2 id="calMonthTitle" class="text-[15px] font-medium text-main">Декабрь 2026</h2>
+                  <button id="calNextBtn" type="button" class="w-7 h-7 rounded-full hover:opacity-75 surface-pill flex items-center justify-center transition cursor-pointer" aria-label="Следующие дни">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <div id="calendarStrip" class="grid grid-cols-5 gap-1.5 text-center"></div>
+                <p id="calendarDayNote" class="text-[11px] text-mut text-center mt-3"></p>
+              </div>
+
+              <div class="surface-subtle rounded-2xl border px-5 py-4 flex items-center justify-between gap-4">
+                <div>
+                  <h3 class="text-[15px] font-medium text-main">Прогресс задач</h3>
+                  <div class="flex items-center gap-1.5 mt-1.5 text-[12px]">
+                    <span id="ringSubtext" class="text-emerald-600 font-medium">Отличный темп</span>
+                  </div>
+                </div>
+
+                <div class="relative w-[68px] h-[68px] shrink-0 flex items-center justify-center">
+                  <svg class="w-full h-full" viewBox="0 0 72 72">
+                    <circle cx="36" cy="36" r="28" fill="none" stroke="var(--ring-track)" stroke-width="7"></circle>
+                    <circle
+                      id="progressRing"
+                      class="ring-progress"
+                      cx="36"
+                      cy="36"
+                      r="28"
+                      fill="none"
+                      stroke="var(--ring-stroke)"
+                      stroke-width="7"
+                      stroke-linecap="round"
+                      stroke-dasharray="175.93"
+                      stroke-dashoffset="175.93"
+                    ></circle>
+                  </svg>
+                  <span id="ringPercent" class="absolute text-[14px] font-semibold text-main">0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Нижняя карточка: Быстрый ежедневник -->
+          <div class="surface-card rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-[16px] font-medium text-main">Задачи ежедневника</h2>
+                <p class="text-[12px] text-mut">Выполнение задачи приносит +20 лакомств и +45 опыта питомцу</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="goToNotesBtn" type="button" class="px-3.5 py-1.5 rounded-full surface-pill text-[12px] font-medium hover:opacity-80 transition cursor-pointer">Открыть заметки</button>
+                <button id="goToPlannerBtn" type="button" class="w-8 h-8 rounded-full surface-pill hover:opacity-80 flex items-center justify-center transition cursor-pointer" title="Весь ежедневник" aria-label="Открыть ежедневник">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <form id="quickTaskForm" class="flex flex-col sm:flex-row gap-2 mb-4">
+              <input id="quickTaskInput" type="text" placeholder="Добавить задачу в ежедневник..." class="surface-input flex-1 rounded-xl px-4 py-2.5 text-[13px] focus:outline-none" required />
+              <select id="quickTaskPriority" class="surface-input rounded-xl px-3 py-2.5 text-[13px] focus:outline-none">
+                <option value="Высокий">Высокий приоритет</option>
+                <option value="Средний" selected>Средний приоритет</option>
+                <option value="Низкий">Низкий приоритет</option>
+              </select>
+              <button type="submit" class="btn-primary px-5 py-2.5 rounded-xl text-[13px] font-medium cursor-pointer shrink-0">+ Добавить</button>
+            </form>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[540px]">
+                <thead>
+                  <tr class="border-b text-[13px] text-mut" style="border-color: var(--border-soft);">
+                    <th class="py-2.5 pr-4 font-normal">Задача</th>
+                    <th class="py-2.5 px-4 font-normal">Категория</th>
+                    <th class="py-2.5 px-4 font-normal">Время</th>
+                    <th class="py-2.5 px-4 font-normal">Приоритет</th>
+                    <th class="py-2.5 pl-4 font-normal text-right">Статус</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardTasksBody" class="divide-y text-[14px]" style="border-color: var(--border-soft);"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 2. ЕЖЕДНЕВНИК ===================== -->
+        <section id="view-planner" class="hidden space-y-4">
+          <div class="surface-card rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-[16px] font-medium text-main">Планировщик задач</h2>
+                <p id="plannerSummaryText" class="text-[12px] text-sec mt-0.5">Отслеживайте выполнение и прокачивайте питомца до 100 уровня</p>
+              </div>
+              <div class="inline-flex items-center gap-1 p-1 rounded-full surface-input">
+                <button type="button" data-planner-filter="all" class="planner-filter-btn px-3 py-1 rounded-full text-[12px] font-medium btn-accent cursor-pointer">Все</button>
+                <button type="button" data-planner-filter="active" class="planner-filter-btn px-3 py-1 rounded-full text-[12px] font-medium text-sec cursor-pointer">Активные</button>
+                <button type="button" data-planner-filter="done" class="planner-filter-btn px-3 py-1 rounded-full text-[12px] font-medium text-sec cursor-pointer">Готово</button>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <div class="flex justify-between text-[12px] text-sec mb-1.5">
+                <span>Общий прогресс выполнения</span>
+                <span id="plannerProgressLabel" class="font-semibold text-main">0%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full surface-input overflow-hidden">
+                <div id="plannerProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--bg-accent);"></div>
+              </div>
+            </div>
+
+            <form id="plannerTaskForm" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5">
+              <input id="plannerTitleInput" type="text" placeholder="Что нужно сделать?" class="sm:col-span-5 surface-input rounded-xl px-4 py-2.5 text-[13px] focus:outline-none" required />
+              <select id="plannerCategoryInput" class="sm:col-span-2 surface-input rounded-xl px-3 py-2.5 text-[13px] focus:outline-none">
+                <option value="Работа">Работа</option>
+                <option value="Личное">Личное</option>
+                <option value="Учёба">Учёба</option>
+                <option value="Здоровье">Здоровье</option>
+              </select>
+              <input id="plannerTimeInput" type="time" value="14:00" class="sm:col-span-2 surface-input rounded-xl px-3 py-2.5 text-[13px] focus:outline-none" />
+              <select id="plannerPriorityInput" class="sm:col-span-2 surface-input rounded-xl px-3 py-2.5 text-[13px] focus:outline-none">
+                <option value="Высокий">Высокий</option>
+                <option value="Средний" selected>Средний</option>
+                <option value="Низкий">Низкий</option>
+              </select>
+              <button type="submit" class="sm:col-span-1 btn-primary rounded-xl py-2.5 text-[13px] font-medium cursor-pointer">+</button>
+            </form>
+
+            <div id="plannerTasksList" class="space-y-2"></div>
+          </div>
+        </section>
+
+        <!-- ===================== 3. ЗАМЕТКИ ===================== -->
+        <section id="view-notes" class="hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-5 surface-card rounded-2xl p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-[16px] font-medium text-main">Мои заметки</h2>
+                <button id="newNoteBtn" type="button" class="btn-primary px-3.5 py-1.5 rounded-full text-[12px] font-medium cursor-pointer">+ Новая</button>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-note-tag="Все" class="note-tag-btn px-3 py-1 rounded-full text-[11px] font-medium btn-accent cursor-pointer">Все</button>
+                <button type="button" data-note-tag="Работа" class="note-tag-btn px-3 py-1 rounded-full text-[11px] font-medium surface-input text-sec cursor-pointer">Работа</button>
+                <button type="button" data-note-tag="Идеи" class="note-tag-btn px-3 py-1 rounded-full text-[11px] font-medium surface-input text-sec cursor-pointer">Идеи</button>
+                <button type="button" data-note-tag="Личное" class="note-tag-btn px-3 py-1 rounded-full text-[11px] font-medium surface-input text-sec cursor-pointer">Личное</button>
+                <button type="button" data-note-tag="Расчёты" class="note-tag-btn px-3 py-1 rounded-full text-[11px] font-medium surface-input text-sec cursor-pointer">Расчёты</button>
+              </div>
+              <div id="notesList" class="space-y-2 max-h-[460px] overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="lg:col-span-7 surface-card rounded-2xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between min-h-[440px]">
+              <div class="space-y-3 flex-1 flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-soft);">
+                  <select id="noteTagSelect" class="surface-input rounded-full px-3 py-1 text-[12px] focus:outline-none">
+                    <option value="Работа">Работа</option>
+                    <option value="Идеи">Идеи</option>
+                    <option value="Личное">Личное</option>
+                    <option value="Расчёты">Расчёты</option>
+                  </select>
+                  <div class="flex items-center gap-2">
+                    <button id="pinNoteBtn" type="button" class="px-3 py-1.5 rounded-full surface-pill text-[12px] font-medium hover:opacity-80 cursor-pointer flex items-center gap-1.5">
+                      <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+                      <span id="pinNoteLabel">Закрепить</span>
+                    </button>
+                    <button id="deleteNoteBtn" type="button" class="px-3 py-1.5 rounded-full bg-rose-500/10 text-rose-600 text-[12px] font-medium hover:bg-rose-500/20 cursor-pointer">
+                      Удалить
+                    </button>
+                  </div>
+                </div>
+
+                <input id="noteTitleInput" type="text" placeholder="Заголовок заметки..." class="w-full bg-transparent text-[20px] font-semibold text-main focus:outline-none placeholder:opacity-50" />
+                <textarea id="noteBodyInput" placeholder="Начните писать заметку..." class="w-full flex-1 min-h-[260px] bg-transparent text-[14px] leading-relaxed text-sec focus:outline-none resize-none placeholder:opacity-50"></textarea>
+              </div>
+
+              <div class="pt-3 mt-3 border-t flex items-center justify-between text-[12px] text-mut" style="border-color: var(--border-soft);">
+                <span id="noteMetaStats">0 символов</span>
+                <span id="noteUpdatedAt">Сохранено</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 4. КАЛЬКУЛЯТОР ===================== -->
+        <section id="view-calculator" class="hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 max-w-4xl">
+            <div class="lg:col-span-7 surface-card rounded-3xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <div class="dark-sheen-card rounded-2xl p-5 text-right mb-4 min-h-[118px] flex flex-col justify-between">
+                <div id="calcExpression" class="text-[13px] text-zinc-400 min-h-[20px] truncate"></div>
+                <div id="calcDisplay" class="text-[36px] sm:text-[42px] font-semibold tracking-tight leading-none truncate">0</div>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2.5">
+                <button type="button" data-calc="clear" class="calc-key h-14 rounded-2xl surface-pill text-[16px] font-semibold cursor-pointer">C</button>
+                <button type="button" data-calc="sign" class="calc-key h-14 rounded-2xl surface-pill text-[16px] font-semibold cursor-pointer">±</button>
+                <button type="button" data-calc="percent" class="calc-key h-14 rounded-2xl surface-pill text-[16px] font-semibold cursor-pointer">%</button>
+                <button type="button" data-calc="op" data-val="/" class="calc-key h-14 rounded-2xl btn-accent text-[20px] font-semibold cursor-pointer">÷</button>
+
+                <button type="button" data-calc="num" data-val="7" class="calc-key h-14 rounded-2xl surface-input text-[18px] font-medium cursor-pointer">7</button>
+                <button type="button" data-calc="num" data-val="8" class="calc-key h-14 rounded-2xl surface-input text-[18px] font-medium cursor-pointer">8</button>
+                <button type="button" data-calc="num" data-val="9" class="calc-key h-14 rounded-2xl surface-input text-[18px] font-medium cursor-pointer">9</button>
+                <button type="button" data-calc="op" data-val="*" class="calc-key h-14 rounded-2xl btn-accent text-[20px] font-semibold cursor-pointer">×</button>
+
+                <button type="button" data-calc="num" data-val="4" class="calc-key h-14 rounded-2xl surface-input text-[18px] font-medium cursor-pointer">4</button>
+                <button type="button" data-calc="num" data-val="5" class="calc-key h-14 rounded-2xl surface-input text-[18px] font-medium cursor-pointer">5</button>
+                <button type="button" data-calc="num" data-val="6" class="calc-key h-14 rounded-2xl surface-input text-[18px] font-medium cursor-pointer">6</button>
+                <button type="button" data-calc="op" data-val="-" class="calc-key h-14 rounded-2xl btn-accent text-[22px] font-semibold cursor-pointer">−</button>
+
+                <button type="button" data-calc="num" data-val="1" class="calc-key h-14 rounded-2xl surface-input text-[18px] font-medium cursor-pointer">1</button>
+                <button type="button" data-calc="num" data-val="2" class="calc-key h-14 rounded-2xl surface-input text-[18px] font-medium cursor-pointer">2</button>
+                <button type="button" data-calc="num" data-val="3" class="calc-key h-14 rounded-2xl surface-input text-[18px] font-medium cursor-pointer">3</button>
+                <button type="button" data-calc="op" data-val="+" class="calc-key h-14 rounded-2xl btn-accent text-[20px] font-semibold cursor-pointer">+</button>
+
+                <button type="button" data-calc="num" data-val="0" class="calc-key h-14 rounded-2xl surface-input text-[18px] font-medium cursor-pointer">0</button>
+                <button type="button" data-calc="dot" class="calc-key h-14 rounded-2xl surface-input text-[20px] font-medium cursor-pointer">,</button>
+                <button type="button" data-calc="backspace" class="calc-key h-14 rounded-2xl surface-input text-[16px] font-medium cursor-pointer flex items-center justify-center" aria-label="Удалить символ">
+                  <i data-lucide="delete" class="w-5 h-5"></i>
+                </button>
+                <button type="button" data-calc="equals" class="calc-key h-14 rounded-2xl btn-primary text-[22px] font-semibold cursor-pointer">=</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 surface-card rounded-3xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <h2 class="text-[16px] font-medium text-main">История расчётов</h2>
+                  <button id="clearCalcHistoryBtn" type="button" class="text-[12px] text-sec hover:text-main cursor-pointer">Очистить</button>
+                </div>
+                <div id="calcHistoryList" class="space-y-2 max-h-[340px] overflow-y-auto pr-1"></div>
+              </div>
+              <button id="saveCalcToNoteBtn" type="button" class="mt-4 w-full py-2.5 rounded-xl surface-pill text-[13px] font-medium hover:opacity-85 transition cursor-pointer flex items-center justify-center gap-2">
+                <i data-lucide="sticky-note" class="w-4 h-4"></i>
+                <span>Сохранить результат в заметки</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 5. ПИТОМЕЦ: УХОД + 50 ПОРОД + МАГАЗИН ===================== -->
+        <section id="view-pet" class="hidden space-y-4">
+          <!-- Вкладки раздела Питомец -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-1 p-1 rounded-full surface-card shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <button type="button" data-pet-tab="care" class="pet-tab-btn px-4 py-1.5 rounded-full text-[13px] font-medium btn-accent cursor-pointer">Уход</button>
+              <button type="button" data-pet-tab="shelter" class="pet-tab-btn px-4 py-1.5 rounded-full text-[13px] font-medium text-sec hover:text-main cursor-pointer">Питомник (50)</button>
+              <button type="button" data-pet-tab="shop" class="pet-tab-btn px-4 py-1.5 rounded-full text-[13px] font-medium text-sec hover:text-main cursor-pointer">Магазин одежды</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="petCoinsPill" class="px-3.5 py-1.5 rounded-full surface-card text-[13px] font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.03)]">🍪 120 лакомств</span>
+              <button id="petSoundToggleBtn" type="button" class="w-9 h-9 rounded-full surface-card flex items-center justify-center cursor-pointer shadow-[0_1px_2px_rgba(0,0,0,0.03)]" title="Звук" aria-label="Переключить звук">
+                <i id="petSoundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ПОДВКЛАДКА 5.1: УХОД -->
+          <div id="pet-panel-care" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 surface-card rounded-3xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <input id="petNameInput" type="text" value="Моти" maxlength="18" class="text-[19px] font-semibold text-main bg-transparent border-b border-dashed border-zinc-400/60 focus:border-zinc-500 focus:outline-none w-36" title="Нажмите, чтобы переименовать питомца" aria-label="Имя питомца" />
+                  <span id="petBreedPill" class="px-2.5 py-1 rounded-full surface-pill text-[11px] font-medium">Шотландский кот</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span id="petRankPill" class="px-2.5 py-1 rounded-full surface-pill text-[11px] font-medium">Малыш</span>
+                  <span id="petLevelPill" class="px-3 py-1 rounded-full btn-accent text-[12px] font-semibold">Ур. 1 / 100</span>
+                </div>
+              </div>
+
+              <!-- Интерактивная сцена питомца -->
+              <div id="petStage" class="room-classic relative rounded-2xl h-[290px] flex flex-col items-center justify-center overflow-hidden select-none cursor-pointer text-white" title="Нажмите, чтобы погладить питомца">
+                <div class="absolute top-3.5 left-4 right-4 flex items-center justify-between text-[11px] text-zinc-200/90">
+                  <span id="petMoodText">Настроение: Бодрый</span>
+                  <span id="petXpText">Опыт: 20 / 120 XP</span>
+                </div>
+                <div class="absolute top-9 left-4 right-4 h-2 rounded-full bg-white/15 overflow-hidden">
+                  <div id="petXpBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 16%;"></div>
+                </div>
+
+                <div id="petFxLayer" class="absolute inset-0 pointer-events-none"></div>
+
+                <div id="petAvatarWrap" class="pet-idle mt-6">
+                  <!-- Процедурный SVG питомца рендерится JS -->
+                  <div id="petSvgHost" class="w-48 h-44 flex items-center justify-center"></div>
+                </div>
+
+                <p id="petSpeechBubble" class="mt-1 px-3.5 py-1 rounded-full bg-black/30 backdrop-blur-[2px] text-[12px] text-zinc-100 max-w-[90%] truncate">
+                  Мяу! Закрой задачу в ежедневнике и прокачай меня!
+                </p>
+              </div>
+
+              <!-- Кнопки ухода -->
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-4">
+                <button id="petFeedBtn" type="button" class="py-2.5 px-2.5 rounded-xl btn-primary text-[12px] font-medium cursor-pointer flex flex-col items-center gap-0.5">
+                  <span>🐟 Покормить</span>
+                  <span class="text-[10px] opacity-75">10 🍪 · +12 XP</span>
+                </button>
+                <button id="petPlayBtn" type="button" class="py-2.5 px-2.5 rounded-xl surface-pill text-[12px] font-medium hover:opacity-85 cursor-pointer flex flex-col items-center gap-0.5">
+                  <span>🎾 Поиграть</span>
+                  <span class="text-[10px] opacity-75">+12 🍪 · +16 XP</span>
+                </button>
+                <button id="petPatBtn" type="button" class="py-2.5 px-2.5 rounded-xl surface-pill text-[12px] font-medium hover:opacity-85 cursor-pointer flex flex-col items-center gap-0.5">
+                  <span>🤍 Погладить</span>
+                  <span class="text-[10px] opacity-75">+6 XP</span>
+                </button>
+                <button id="petWashBtn" type="button" class="py-2.5 px-2.5 rounded-xl surface-pill text-[12px] font-medium hover:opacity-85 cursor-pointer flex flex-col items-center gap-0.5">
+                  <span>🫧 Помыть</span>
+                  <span class="text-[10px] opacity-75">+10 XP</span>
+                </button>
+                <button id="petSleepBtn" type="button" class="col-span-2 sm:col-span-1 py-2.5 px-2.5 rounded-xl btn-accent text-[12px] font-medium cursor-pointer flex flex-col items-center gap-0.5">
+                  <span id="petSleepLabel">🌙 Спать</span>
+                  <span class="text-[10px] opacity-85">+Энергия</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Правая колонка: Статы + Прогрессия прокачки -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="surface-card rounded-3xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3.5">
+                <h2 class="text-[16px] font-medium text-main">Состояние питомца</h2>
+                <div>
+                  <div class="flex justify-between text-[13px] mb-1"><span class="text-sec">Сытость</span><span id="statHungerVal" class="font-semibold text-main">80%</span></div>
+                  <div class="w-full h-2.5 rounded-full surface-input overflow-hidden"><div id="statHungerBar" class="h-full rounded-full bg-amber-500 transition-all duration-300" style="width:80%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[13px] mb-1"><span class="text-sec">Счастье</span><span id="statHappyVal" class="font-semibold text-main">85%</span></div>
+                  <div class="w-full h-2.5 rounded-full surface-input overflow-hidden"><div id="statHappyBar" class="h-full rounded-full bg-rose-500 transition-all duration-300" style="width:85%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[13px] mb-1"><span class="text-sec">Энергия</span><span id="statEnergyVal" class="font-semibold text-main">75%</span></div>
+                  <div class="w-full h-2.5 rounded-full surface-input overflow-hidden"><div id="statEnergyBar" class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:75%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[13px] mb-1"><span class="text-sec">Чистота</span><span id="statHygieneVal" class="font-semibold text-main">90%</span></div>
+                  <div class="w-full h-2.5 rounded-full surface-input overflow-hidden"><div id="statHygieneBar" class="h-full rounded-full bg-sky-500 transition-all duration-300" style="width:90%"></div></div>
+                </div>
+              </div>
+
+              <!-- Долгая прокачка и ранги -->
+              <div class="surface-card rounded-3xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-[15px] font-medium text-main">Прокачка и ранг</h2>
+                  <span id="petTotalXpText" class="text-[12px] text-mut">Всего: 20 XP</span>
+                </div>
+                <p id="petNextRankHint" class="text-[12px] text-sec">Следующий ранг «Любопытный» на 5 уровне</p>
+                <div class="grid grid-cols-2 gap-2 text-[12px]">
+                  <div class="surface-subtle border rounded-xl p-2.5">
+                    <p class="text-mut">Открыто питомцев</p>
+                    <p id="petOwnedCountStat" class="text-[16px] font-semibold text-main mt-0.5">1 / 50</p>
+                  </div>
+                  <div class="surface-subtle border rounded-xl p-2.5">
+                    <p class="text-mut">Куплено вещей</p>
+                    <p id="petItemsCountStat" class="text-[16px] font-semibold text-main mt-0.5">2 / 24</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ПОДВКЛАДКА 5.2: ПИТОМНИК (50 ПОРОД) -->
+          <div id="pet-panel-shelter" class="hidden surface-card rounded-3xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-[17px] font-semibold text-main">Питомник — 50 видов и пород</h2>
+                <p class="text-[12px] text-sec">У каждого питомца своё имя, уровень и отдельная долгая прокачка до 100 ур.</p>
+              </div>
+              <input id="shelterSearchInput" type="text" placeholder="Найти породу (корги, ара, крокодил...)" class="surface-input rounded-full px-4 py-2 text-[13px] w-full sm:w-64 focus:outline-none" />
+            </div>
+
+            <div id="shelterCatFilters" class="flex flex-wrap gap-1.5">
+              <button type="button" data-shelter-cat="Все" class="shelter-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium btn-accent cursor-pointer">Все (50)</button>
+              <button type="button" data-shelter-cat="Коты" class="shelter-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium surface-input text-sec cursor-pointer">Коты (10)</button>
+              <button type="button" data-shelter-cat="Собаки" class="shelter-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium surface-input text-sec cursor-pointer">Собаки (10)</button>
+              <button type="button" data-shelter-cat="Попугаи и птицы" class="shelter-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium surface-input text-sec cursor-pointer">Попугаи и птицы (8)</button>
+              <button type="button" data-shelter-cat="Рептилии" class="shelter-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium surface-input text-sec cursor-pointer">Рептилии (8)</button>
+              <button type="button" data-shelter-cat="Обезьянки" class="shelter-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium surface-input text-sec cursor-pointer">Обезьянки (7)</button>
+              <button type="button" data-shelter-cat="Лесные и редкие" class="shelter-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium surface-input text-sec cursor-pointer">Лесные и редкие (7)</button>
+            </div>
+
+            <div id="shelterGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- ПОДВКЛАДКА 5.3: МАГАЗИН ОДЕЖДЫ И КОМНАТ -->
+          <div id="pet-panel-shop" class="hidden surface-card rounded-3xl p-5 sm:p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-[17px] font-semibold text-main">Магазин одежды, аксессуаров и комнат</h2>
+                <p class="text-[12px] text-sec">Комбинируйте головной убор, очки, одежду и фон комнаты одновременно</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-shop-cat="hat" class="shop-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium btn-accent cursor-pointer">Шапки</button>
+                <button type="button" data-shop-cat="outfit" class="shop-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium surface-input text-sec cursor-pointer">Одежда</button>
+                <button type="button" data-shop-cat="glasses" class="shop-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium surface-input text-sec cursor-pointer">Очки и декор</button>
+                <button type="button" data-shop-cat="room" class="shop-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium surface-input text-sec cursor-pointer">Фоны комнат</button>
+              </div>
+            </div>
+
+            <div id="shopGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Модальное окно расширенной палитры тем -->
+  <div id="themeModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="surface-card rounded-3xl max-w-xl w-full p-6 shadow-xl relative max-h-[90vh] overflow-y-auto">
+      <button id="closeThemeModal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full surface-pill flex items-center justify-center text-main cursor-pointer" aria-label="Закрыть">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <h3 class="text-[18px] font-semibold text-main">Палитра тем оформления</h3>
+      <p class="text-[13px] text-sec mt-1">Выберите готовую палитру или настройте собственный акцентный цвет.</p>
+
+      <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button type="button" data-set-theme="light" class="theme-option-btn text-left p-3 rounded-2xl border-2 transition cursor-pointer surface-subtle" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="w-4 h-4 rounded-full bg-[#EDEDEF] border border-zinc-300"></span>
+            <span class="w-4 h-4 rounded-full bg-[#1B1B1E]"></span>
+            <span class="w-4 h-4 rounded-full bg-[#84848A]"></span>
+          </div>
+          <p class="text-[12px] font-semibold text-main">Светлая</p>
+          <p class="text-[10px] text-sec">Монохром</p>
+        </button>
+
+        <button type="button" data-set-theme="dark" class="theme-option-btn text-left p-3 rounded-2xl border-2 transition cursor-pointer surface-subtle" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="w-4 h-4 rounded-full bg-[#111113] border border-zinc-700"></span>
+            <span class="w-4 h-4 rounded-full bg-[#2A2A30]"></span>
+            <span class="w-4 h-4 rounded-full bg-[#D4D4D8]"></span>
+          </div>
+          <p class="text-[12px] font-semibold text-main">Обсидиан</p>
+          <p class="text-[10px] text-sec">Тёмная</p>
+        </button>
+
+        <button type="button" data-set-theme="indigo" class="theme-option-btn text-left p-3 rounded-2xl border-2 transition cursor-pointer surface-subtle" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="w-4 h-4 rounded-full bg-[#EEF0F6] border border-indigo-200"></span>
+            <span class="w-4 h-4 rounded-full bg-[#1E1F36]"></span>
+            <span class="w-4 h-4 rounded-full bg-[#5C6299]"></span>
+          </div>
+          <p class="text-[12px] font-semibold text-main">Индиго</p>
+          <p class="text-[10px] text-sec">Деловая</p>
+        </button>
+
+        <button type="button" data-set-theme="sand" class="theme-option-btn text-left p-3 rounded-2xl border-2 transition cursor-pointer surface-subtle" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="w-4 h-4 rounded-full bg-[#EFECE6] border border-stone-300"></span>
+            <span class="w-4 h-4 rounded-full bg-[#2A2520]"></span>
+            <span class="w-4 h-4 rounded-full bg-[#8C7B6B]"></span>
+          </div>
+          <p class="text-[12px] font-semibold text-main">Песок</p>
+          <p class="text-[10px] text-sec">Тёплая</p>
+        </button>
+
+        <button type="button" data-set-theme="matcha" class="theme-option-btn text-left p-3 rounded-2xl border-2 transition cursor-pointer surface-subtle" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="w-4 h-4 rounded-full bg-[#EBF2EE] border border-emerald-200"></span>
+            <span class="w-4 h-4 rounded-full bg-[#162B22]"></span>
+            <span class="w-4 h-4 rounded-full bg-[#4A7C64]"></span>
+          </div>
+          <p class="text-[12px] font-semibold text-main">Матча</p>
+          <p class="text-[10px] text-sec">Изумрудная</p>
+        </button>
+
+        <button type="button" data-set-theme="sakura" class="theme-option-btn text-left p-3 rounded-2xl border-2 transition cursor-pointer surface-subtle" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="w-4 h-4 rounded-full bg-[#F6EEF1] border border-pink-200"></span>
+            <span class="w-4 h-4 rounded-full bg-[#2E1A22]"></span>
+            <span class="w-4 h-4 rounded-full bg-[#B5657F]"></span>
+          </div>
+          <p class="text-[12px] font-semibold text-main">Сакура</p>
+          <p class="text-[10px] text-sec">Нежная</p>
+        </button>
+
+        <button type="button" data-set-theme="ocean" class="theme-option-btn text-left p-3 rounded-2xl border-2 transition cursor-pointer surface-subtle" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="w-4 h-4 rounded-full bg-[#0D1520] border border-slate-700"></span>
+            <span class="w-4 h-4 rounded-full bg-[#162436]"></span>
+            <span class="w-4 h-4 rounded-full bg-[#3B82F6]"></span>
+          </div>
+          <p class="text-[12px] font-semibold text-main">Океан</p>
+          <p class="text-[10px] text-sec">Тёмно-синяя</p>
+        </button>
+
+        <button type="button" data-set-theme="lavender" class="theme-option-btn text-left p-3 rounded-2xl border-2 transition cursor-pointer surface-subtle" style="border-color: var(--border-soft);">
+          <div class="flex items-center gap-1.5 mb-2">
+            <span class="w-4 h-4 rounded-full bg-[#13111C] border border-violet-900"></span>
+            <span class="w-4 h-4 rounded-full bg-[#211D30]"></span>
+            <span class="w-4 h-4 rounded-full bg-[#8B6BFF]"></span>
+          </div>
+          <p class="text-[12px] font-semibold text-main">Лаванда</p>
+          <p class="text-[10px] text-sec">Неон-дарк</p>
+        </button>
+      </div>
+
+      <div class="mt-5 pt-4 border-t" style="border-color: var(--border-soft);">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-[13px] font-medium text-main">Свой акцентный цвет</span>
+          <button id="resetAccentBtn" type="button" class="text-[11px] text-sec hover:text-main cursor-pointer">Сбросить акцент</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" data-accent-swatch="#10B981" class="accent-swatch w-7 h-7 rounded-full bg-[#10B981] cursor-pointer hover:scale-110 transition" aria-label="Изумрудный акцент"></button>
+          <button type="button" data-accent-swatch="#3B82F6" class="accent-swatch w-7 h-7 rounded-full bg-[#3B82F6] cursor-pointer hover:scale-110 transition" aria-label="Синий акцент"></button>
+          <button type="button" data-accent-swatch="#8B5CF6" class="accent-swatch w-7 h-7 rounded-full bg-[#8B5CF6] cursor-pointer hover:scale-110 transition" aria-label="Фиолетовый акцент"></button>
+          <button type="button" data-accent-swatch="#F43F5E" class="accent-swatch w-7 h-7 rounded-full bg-[#F43F5E] cursor-pointer hover:scale-110 transition" aria-label="Малиновый акцент"></button>
+          <button type="button" data-accent-swatch="#F59E0B" class="accent-swatch w-7 h-7 rounded-full bg-[#F59E0B] cursor-pointer hover:scale-110 transition" aria-label="Янтарный акцент"></button>
+          <button type="button" data-accent-swatch="#06B6D4" class="accent-swatch w-7 h-7 rounded-full bg-[#06B6D4] cursor-pointer hover:scale-110 transition" aria-label="Бирюзовый акцент"></button>
+          <label class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full surface-pill text-[12px] cursor-pointer">
+            <span>Свой цвет</span>
+            <input id="customAccentPicker" type="color" value="#84848A" class="w-5 h-5 border-0 bg-transparent cursor-pointer" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden dark-sheen-card text-[13px] px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastMessage">Готово</span>
+  </div>
+
+  <script>
+    // ---------- Каталог 50 питомцев и пород ----------
+    const PET_CATALOG = [
+      // Коты (10)
+      { id: 'cat_scottish', breed: 'Шотландский кот', cat: 'Коты', kind: 'cat', c1: '#F4F4F5', c2: '#FFFFFF', ear: '#FDA4AF', price: 0, defName: 'Моти' },
+      { id: 'cat_ginger', breed: 'Рыжий кот', cat: 'Коты', kind: 'cat', c1: '#F59E0B', c2: '#FEF3C7', ear: '#FDBA74', price: 40, defName: 'Персик' },
+      { id: 'cat_siamese', breed: 'Сиамский кот', cat: 'Коты', kind: 'cat', c1: '#EDE0D4', c2: '#5C4033', ear: '#4A3728', price: 55, defName: 'Тай' },
+      { id: 'cat_british', breed: 'Британский голубой', cat: 'Коты', kind: 'cat', c1: '#94A3B8', c2: '#CBD5E1', ear: '#64748B', price: 65, defName: 'Смоки' },
+      { id: 'cat_black', breed: 'Бомбейский чёрный', cat: 'Коты', kind: 'cat', c1: '#27272A', c2: '#3F3F46', ear: '#52525B', price: 70, defName: 'Нуар' },
+      { id: 'cat_mainecoon', breed: 'Мейн-кун', cat: 'Коты', kind: 'cat', c1: '#A16207', c2: '#FEF08A', ear: '#713F12', price: 95, defName: 'Лео' },
+      { id: 'cat_sphynx', breed: 'Канадский сфинкс', cat: 'Коты', kind: 'cat', c1: '#F3D5C1', c2: '#E7BFA6', ear: '#D9A08B', price: 110, defName: 'Рамзес' },
+      { id: 'cat_bengal', breed: 'Бенгальский кот', cat: 'Коты', kind: 'cat', c1: '#D97706', c2: '#FDE68A', ear: '#92400E', price: 125, defName: 'Тигра' },
+      { id: 'cat_persian', breed: 'Персидский белый', cat: 'Коты', kind: 'cat', c1: '#FAFAFA', c2: '#E4E4E7', ear: '#FBCFE8', price: 90, defName: 'Зефир' },
+      { id: 'cat_munchkin', breed: 'Манчкин', cat: 'Коты', kind: 'cat', c1: '#D6D3D1', c2: '#F5F5F4', ear: '#FDA4AF', price: 85, defName: 'Кнопка' },
+
+      // Собаки (10)
+      { id: 'dog_corgi', breed: 'Вельш-корги', cat: 'Собаки', kind: 'dog', c1: '#EA8C34', c2: '#FFFBEB', ear: '#C2671D', price: 50, defName: 'Коржик' },
+      { id: 'dog_husky', breed: 'Сибирский хаски', cat: 'Собаки', kind: 'dog', c1: '#64748B', c2: '#F8FAFC', ear: '#334155', price: 80, defName: 'Норд' },
+      { id: 'dog_shiba', breed: 'Сиба-ину', cat: 'Собаки', kind: 'dog', c1: '#D97706', c2: '#FEF3C7', ear: '#B45309', price: 90, defName: 'Хати' },
+      { id: 'dog_retriever', breed: 'Золотистый ретривер', cat: 'Собаки', kind: 'dog', c1: '#FBBF24', c2: '#FEF9C3', ear: '#D97706', price: 75, defName: 'Санни' },
+      { id: 'dog_frenchie', breed: 'Французский бульдог', cat: 'Собаки', kind: 'dog', c1: '#475569', c2: '#CBD5E1', ear: '#1E293B', price: 85, defName: 'Бруно' },
+      { id: 'dog_pug', breed: 'Мопс', cat: 'Собаки', kind: 'dog', c1: '#D6B894', c2: '#3F3227', ear: '#292018', price: 65, defName: 'Пухляш' },
+      { id: 'dog_doberman', breed: 'Доберман', cat: 'Собаки', kind: 'dog', c1: '#18181B', c2: '#B45309', ear: '#27272A', price: 115, defName: 'Граф' },
+      { id: 'dog_dalmatian', breed: 'Далматинец', cat: 'Собаки', kind: 'dog', c1: '#F8FAFC', c2: '#1E293B', ear: '#334155', price: 100, defName: 'Понго' },
+      { id: 'dog_spitz', breed: 'Померанский шпиц', cat: 'Собаки', kind: 'dog', c1: '#FDBA74', c2: '#FFF7ED', ear: '#EA580C', price: 70, defName: 'Пушистик' },
+      { id: 'dog_dachshund', breed: 'Такса', cat: 'Собаки', kind: 'dog', c1: '#78350F', c2: '#B45309', ear: '#451A03', price: 60, defName: 'Сосиска' },
+
+      // Попугаи и птицы (8)
+      { id: 'bird_budgie', breed: 'Волнистый попугай', cat: 'Попугаи и птицы', kind: 'bird', c1: '#38BDF8', c2: '#E0F2FE', ear: '#FACC15', price: 45, defName: 'Кеша' },
+      { id: 'bird_macaw', breed: 'Попугай Ара', cat: 'Попугаи и птицы', kind: 'bird', c1: '#EF4444', c2: '#3B82F6', ear: '#FACC15', price: 110, defName: 'Рио' },
+      { id: 'bird_cockatoo', breed: 'Какаду', cat: 'Попугаи и птицы', kind: 'bird', c1: '#F8FAFC', c2: '#FEF08A', ear: '#FACC15', price: 95, defName: 'Коко' },
+      { id: 'bird_cockatiel', breed: 'Корелла', cat: 'Попугаи и птицы', kind: 'bird', c1: '#94A3B8', c2: '#FEF08A', ear: '#FB923C', price: 65, defName: 'Чижик' },
+      { id: 'bird_lovebird', breed: 'Неразлучник', cat: 'Попугаи и птицы', kind: 'bird', c1: '#22C55E', c2: '#FB7185', ear: '#FDE047', price: 75, defName: 'Киви' },
+      { id: 'bird_toucan', breed: 'Тукан', cat: 'Попугаи и птицы', kind: 'bird', c1: '#18181B', c2: '#FACC15', ear: '#F97316', price: 130, defName: 'Токо' },
+      { id: 'bird_owl', breed: 'Полярная сова', cat: 'Попугаи и птицы', kind: 'bird', c1: '#E2E8F0', c2: '#FFFFFF', ear: '#F59E0B', price: 120, defName: 'Букля' },
+      { id: 'bird_penguin', breed: 'Императорский пингвин', cat: 'Попугаи и птицы', kind: 'bird', c1: '#1E293B', c2: '#F8FAFC', ear: '#F59E0B', price: 105, defName: 'Пинги' },
+
+      // Рептилии (8)
+      { id: 'rep_croc', breed: 'Нильский крокодил', cat: 'Рептилии', kind: 'reptile', c1: '#16A34A', c2: '#BBF7D0', ear: '#14532D', price: 95, defName: 'Гена' },
+      { id: 'rep_alligator', breed: 'Аллигатор-альбинос', cat: 'Рептилии', kind: 'reptile', c1: '#E2E8F0', c2: '#FFFFFF', ear: '#94A3B8', price: 150, defName: 'Айс' },
+      { id: 'rep_chameleon', breed: 'Хамелеон', cat: 'Рептилии', kind: 'reptile', c1: '#10B981', c2: '#34D399', ear: '#06B6D4', price: 115, defName: 'Паскаль' },
+      { id: 'rep_gecko', breed: 'Пятнистый геккон', cat: 'Рептилии', kind: 'reptile', c1: '#FACC15', c2: '#FEF9C3', ear: '#CA8A04', price: 80, defName: 'Спарки' },
+      { id: 'rep_turtle', breed: 'Морская черепаха', cat: 'Рептилии', kind: 'reptile', c1: '#059669', c2: '#6EE7B7', ear: '#065F46', price: 70, defName: 'Торти' },
+      { id: 'rep_iguana', breed: 'Зелёная игуана', cat: 'Рептилии', kind: 'reptile', c1: '#65A30D', c2: '#D9F99D', ear: '#3F6212', price: 100, defName: 'Игги' },
+      { id: 'rep_dragon', breed: 'Карманный дракон', cat: 'Рептилии', kind: 'reptile', c1: '#DC2626', c2: '#FCA5A5', ear: '#F59E0B', price: 220, defName: 'Драко' },
+      { id: 'rep_axolotl', breed: 'Розовый аксолотль', cat: 'Рептилии', kind: 'reptile', c1: '#F9A8D4', c2: '#FCE7F3', ear: '#EC4899', price: 140, defName: 'Лоти' },
+
+      // Обезьянки (7)
+      { id: 'mon_capuchin', breed: 'Обезьянка капуцин', cat: 'Обезьянки', kind: 'monkey', c1: '#78350F', c2: '#FDE68A', ear: '#92400E', price: 85, defName: 'Чико' },
+      { id: 'mon_chimp', breed: 'Шимпанзе', cat: 'Обезьянки', kind: 'monkey', c1: '#27272A', c2: '#D6B894', ear: '#52525B', price: 100, defName: 'Чарли' },
+      { id: 'mon_lemur', breed: 'Кошачий лемур', cat: 'Обезьянки', kind: 'monkey', c1: '#94A3B8', c2: '#F8FAFC', ear: '#334155', price: 115, defName: 'Джулиан' },
+      { id: 'mon_macaque', breed: 'Японская макака', cat: 'Обезьянки', kind: 'monkey', c1: '#A8A29E', c2: '#FECACA', ear: '#78716C', price: 90, defName: 'Юки' },
+      { id: 'mon_orangutan', breed: 'Орангутан', cat: 'Обезьянки', kind: 'monkey', c1: '#C2410C', c2: '#FED7AA', ear: '#9A3412', price: 120, defName: 'Оранж' },
+      { id: 'mon_sloth', breed: 'Ленивец', cat: 'Обезьянки', kind: 'monkey', c1: '#8C7B6B', c2: '#E7E5E4', ear: '#57534E', price: 110, defName: 'Флэш' },
+      { id: 'mon_panda', breed: 'Большая панда', cat: 'Обезьянки', kind: 'monkey', c1: '#F8FAFC', c2: '#18181B', ear: '#18181B', price: 145, defName: 'По' },
+
+      // Лесные и редкие (7)
+      { id: 'ex_fennec', breed: 'Лисичка фенек', cat: 'Лесные и редкие', kind: 'cat', c1: '#FBBF24', c2: '#FFFBEB', ear: '#F59E0B', price: 110, defName: 'Фенек' },
+      { id: 'ex_redpanda', breed: 'Красная панда', cat: 'Лесные и редкие', kind: 'cat', c1: '#EA580C', c2: '#FFEDD5', ear: '#431407', price: 135, defName: 'Шифу' },
+      { id: 'ex_raccoon', breed: 'Енот-полоскун', cat: 'Лесные и редкие', kind: 'cat', c1: '#64748B', c2: '#E2E8F0', ear: '#1E293B', price: 95, defName: 'Ракета' },
+      { id: 'ex_capybara', breed: 'Капибара', cat: 'Лесные и редкие', kind: 'dog', c1: '#926239', c2: '#C2956E', ear: '#5C3A1E', price: 130, defName: 'Капи' },
+      { id: 'ex_hedgehog', breed: 'Африканский ёжик', cat: 'Лесные и редкие', kind: 'dog', c1: '#57534E', c2: '#F5F5F4', ear: '#292524', price: 75, defName: 'Колючка' },
+      { id: 'ex_bunny', breed: 'Вислоухий кролик', cat: 'Лесные и редкие', kind: 'dog', c1: '#F5F5F4', c2: '#FCE7F3', ear: '#F9A8D4', price: 65, defName: 'Крош' },
+      { id: 'ex_unicorn', breed: 'Мини-единорог', cat: 'Лесные и редкие', kind: 'cat', c1: '#EDE9FE', c2: '#FFFFFF', ear: '#A78BFA', price: 250, defName: 'Луна' }
+    ];
+
+    // ---------- Магазин одежды, шапок, очков и фонов (24 предмета) ----------
+    const SHOP_ITEMS = [
+      // Шапки (hat)
+      { id: 'hat_crown', slot: 'hat', name: 'Золотая корона', icon: '👑', price: 90 },
+      { id: 'hat_cap', slot: 'hat', name: 'Стильная кепка', icon: '🧢', price: 35 },
+      { id: 'hat_tophat', slot: 'hat', name: 'Цилиндр', icon: '🎩', price: 70 },
+      { id: 'hat_wizard', slot: 'hat', name: 'Шляпа мага', icon: '🧙', price: 110 },
+      { id: 'hat_halo', slot: 'hat', name: 'Нимб', icon: '😇', price: 130 },
+      { id: 'hat_headphones', slot: 'hat', name: 'Наушники', icon: '🎧', price: 60 },
+
+      // Одежда (outfit)
+      { id: 'out_bow', slot: 'outfit', name: 'Красный бантик', icon: '🎀', price: 0 },
+      { id: 'out_scarf', slot: 'outfit', name: 'Уютный шарф', icon: '🧣', price: 45 },
+      { id: 'out_hoodie', slot: 'outfit', name: 'Чёрное худи', icon: '🧥', price: 65 },
+      { id: 'out_tux', slot: 'outfit', name: 'Смокинг', icon: '🤵', price: 120 },
+      { id: 'out_cape', slot: 'outfit', name: 'Плащ героя', icon: '🦸', price: 140 },
+      { id: 'out_sweater', slot: 'outfit', name: 'Зелёный свитер', icon: '🧶', price: 55 },
+
+      // Очки и декор (glasses)
+      { id: 'gls_sun', slot: 'glasses', name: 'Солнечные очки', icon: '🕶️', price: 40 },
+      { id: 'gls_heart', slot: 'glasses', name: 'Очки-сердечки', icon: '😍', price: 65 },
+      { id: 'gls_monocle', slot: 'glasses', name: 'Монокль', icon: '🧐', price: 85 },
+      { id: 'gls_vr', slot: 'glasses', name: 'VR-шлем', icon: '🥽', price: 150 },
+      { id: 'gls_chain', slot: 'glasses', name: 'Золотая цепь', icon: '⛓️', price: 100 },
+      { id: 'gls_blush', slot: 'glasses', name: 'Звёздочки', icon: '✨', price: 50 },
+
+      // Фоны комнат (room)
+      { id: 'room_classic', slot: 'room', name: 'Классик Дарк', icon: '🖤', price: 0, cls: 'room-classic' },
+      { id: 'room_tropics', slot: 'room', name: 'Тропики', icon: '🌴', price: 60, cls: 'room-tropics' },
+      { id: 'room_space', slot: 'room', name: 'Космос', icon: '🌌', price: 95, cls: 'room-space' },
+      { id: 'room_cozy', slot: 'room', name: 'Уютный лофт', icon: '☕', price: 55, cls: 'room-cozy' },
+      { id: 'room_sakura', slot: 'room', name: 'Вечерняя сакура', icon: '🌸', price: 75, cls: 'room-sakura' },
+      { id: 'room_neon', slot: 'room', name: 'Кибер-неон', icon: '⚡', price: 120, cls: 'room-neon' }
+    ];
+
+    const RANKS = [
+      { minLvl: 1, name: 'Малыш' },
+      { minLvl: 5, name: 'Любопытный' },
+      { minLvl: 10, name: 'Верный друг' },
+      { minLvl: 20, name: 'Мастер привычек' },
+      { minLvl: 35, name: 'Хранитель фокуса' },
+      { minLvl: 50, name: 'Чемпион' },
+      { minLvl: 70, name: 'Грандмастер' },
+      { minLvl: 90, name: 'Легенда' }
+    ];
+
+    function xpNeededForLevel(lvl) {
+      return Math.round(120 * Math.pow(lvl, 1.38));
+    }
+
+    function getRankInfo(lvl) {
+      let current = RANKS[0];
+      let next = null;
+      for (let i = 0; i < RANKS.length; i++) {
+        if (lvl >= RANKS[i].minLvl) {
+          current = RANKS[i];
+          next = RANKS[i + 1] || null;
+        }
+      }
+      return { current, next };
+    }
+
+    // ---------- Процедурный SVG-рендерер питомцев ----------
+    function buildPetSVG(spec, equipped, sleeping, sad, isMini = false) {
+      const { kind, c1, c2, ear, id } = spec;
+      const isUnicorn = id === 'ex_unicorn';
+
+      let earsAndTail = '';
+      let faceExtras = '';
+
+      if (kind === 'cat') {
+        earsAndTail = `
+          <path d="M132 115 C154 108, 158 84, 143 80 C134 78, 130 92, 136 99" fill="none" stroke="${c1}" stroke-width="11" stroke-linecap="round"/>
+          <path d="M52 72 L45 35 L78 56 Z" fill="${c1}" stroke="${c1}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M54 64 L50 43 L71 57 Z" fill="${ear}"/>
+          <path d="M128 72 L135 35 L102 56 Z" fill="${c1}" stroke="${c1}" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M126 64 L130 43 L109 57 Z" fill="${ear}"/>
+        `;
+        if (isUnicorn) {
+          earsAndTail += `<polygon points="84,48 96,48 90,22" fill="#FBBF24" stroke="#F59E0B" stroke-width="1.5"/>`;
+        }
+        faceExtras = `<polygon points="86,84 94,84 90,89" fill="#FB7185"/>`;
+      } else if (kind === 'dog') {
+        earsAndTail = `
+          <path d="M132 118 Q152 108 148 92" fill="none" stroke="${c1}" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="48" cy="76" rx="13" ry="24" transform="rotate(14 48 76)" fill="${ear}"/>
+          <ellipse cx="132" cy="76" rx="13" ry="24" transform="rotate(-14 132 76)" fill="${ear}"/>
+        `;
+        faceExtras = `
+          <ellipse cx="90" cy="89" rx="16" ry="11" fill="${c2}" opacity="0.9"/>
+          <ellipse cx="90" cy="84" rx="6" ry="4.5" fill="#18181B"/>
+        `;
+      } else if (kind === 'bird') {
+        earsAndTail = `
+          <path d="M76 46 Q86 24 94 44 Q102 26 106 48" fill="none" stroke="${ear}" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="44" cy="108" rx="14" ry="24" transform="rotate(18 44 108)" fill="${c2}"/>
+          <ellipse cx="136" cy="108" rx="14" ry="24" transform="rotate(-18 136 108)" fill="${c2}"/>
+        `;
+        faceExtras = `<polygon points="82,82 98,82 90,96" fill="${ear}" stroke="#18181B" stroke-width="1.2" stroke-linejoin="round"/>`;
+      } else if (kind === 'reptile') {
+        earsAndTail = `
+          <path d="M130 120 Q158 122 156 100" fill="none" stroke="${c1}" stroke-width="12" stroke-linecap="round"/>
+          <polygon points="72,49 78,36 84,49" fill="${ear}"/>
+          <polygon points="84,47 90,33 96,47" fill="${ear}"/>
+          <polygon points="96,49 102,36 108,49" fill="${ear}"/>
+        `;
+        faceExtras = `
+          <ellipse cx="90" cy="89" rx="22" ry="10" fill="${c2}" opacity="0.85"/>
+          <circle cx="82" cy="86" r="2" fill="#18181B"/>
+          <circle cx="98" cy="86" r="2" fill="#18181B"/>
+        `;
+      } else {
+        // monkey
+        earsAndTail = `
+          <path d="M132 118 C158 118, 162 84, 144 82 C136 81, 136 93, 145 93" fill="none" stroke="${c1}" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="46" cy="78" r="14" fill="${c1}"/>
+          <circle cx="46" cy="78" r="8" fill="${c2}"/>
+          <circle cx="134" cy="78" r="14" fill="${c1}"/>
+          <circle cx="134" cy="78" r="8" fill="${c2}"/>
+        `;
+        faceExtras = `
+          <ellipse cx="90" cy="84" rx="28" ry="20" fill="${c2}" opacity="0.9"/>
+          <circle cx="86" cy="84" r="2" fill="#18181B"/>
+          <circle cx="94" cy="84" r="2" fill="#18181B"/>
+        `;
+      }
+
+      const eyes = sleeping
+        ? `<path d="M64 77 Q72 83 80 77" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/>
+           <path d="M100 77 Q108 83 116 77" fill="none" stroke="#18181B" stroke-width="3.2" stroke-linecap="round"/>`
+        : `<circle cx="72" cy="76" r="6" fill="#18181B"/><circle cx="74" cy="74" r="2.2" fill="#FFFFFF"/>
+           <circle cx="108" cy="76" r="6" fill="#18181B"/><circle cx="110" cy="74" r="2.2" fill="#FFFFFF"/>`;
+
+      const mouth = kind === 'bird'
+        ? ''
+        : (sad
+            ? `<path d="M83 96 Q90 90 97 96" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>`
+            : `<path d="M82 91 Q90 98 98 91" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>`);
+
+      // Одежда, шапки, очки
+      let accSvg = '';
+      if (!isMini && equipped) {
+        if (equipped.outfit === 'out_cape') {
+          accSvg += `<path d="M52 104 L36 140 L144 140 L128 104 Z" fill="#DC2626" opacity="0.85"/>`;
+        }
+        if (equipped.outfit === 'out_hoodie') {
+          accSvg += `<path d="M52 104 Q90 98 128 104 L132 138 Q90 144 48 138 Z" fill="#18181B"/><line x1="84" y1="106" x2="84" y2="122" stroke="#E4E4E7" stroke-width="2"/><line x1="96" y1="106" x2="96" y2="122" stroke="#E4E4E7" stroke-width="2"/>`;
+        }
+        if (equipped.outfit === 'out_sweater') {
+          accSvg += `<path d="M52 104 Q90 98 128 104 L130 136 Q90 142 50 136 Z" fill="#059669"/><line x1="54" y1="120" x2="126" y2="120" stroke="#A7F3D0" stroke-width="4" stroke-dasharray="6 4"/>`;
+        }
+        if (equipped.outfit === 'out_tux') {
+          accSvg += `<path d="M52 104 Q90 98 128 104 L130 138 L50 138 Z" fill="#111827"/><polygon points="90,104 78,128 102,128" fill="#FFFFFF"/><polygon points="90,108 82,103 82,113" fill="#EF4444"/><polygon points="90,108 98,103 98,113" fill="#EF4444"/>`;
+        }
+        if (equipped.outfit === 'out_scarf') {
+          accSvg += `<rect x="54" y="101" width="72" height="12" rx="6" fill="#6366F1"/><rect x="104" y="109" width="13" height="22" rx="5" fill="#4F46E5"/>`;
+        }
+        if (equipped.outfit === 'out_bow') {
+          accSvg += `<polygon points="90,107 75,99 75,115" fill="#F43F5E"/><polygon points="90,107 105,99 105,115" fill="#F43F5E"/><circle cx="90" cy="107" r="4.5" fill="#BE123C"/>`;
+        }
+
+        // Очки
+        if (equipped.glasses === 'gls_sun') {
+          accSvg += `<rect x="59" y="68" width="25" height="15" rx="5" fill="rgba(24,24,27,0.85)" stroke="#18181B" stroke-width="2.2"/><rect x="96" y="68" width="25" height="15" rx="5" fill="rgba(24,24,27,0.85)" stroke="#18181B" stroke-width="2.2"/><line x1="84" y1="75" x2="96" y2="75" stroke="#18181B" stroke-width="2.2"/>`;
+        } else if (equipped.glasses === 'gls_heart') {
+          accSvg += `<circle cx="72" cy="76" r="10" fill="rgba(244,63,94,0.45)" stroke="#F43F5E" stroke-width="2.4"/><circle cx="108" cy="76" r="10" fill="rgba(244,63,94,0.45)" stroke="#F43F5E" stroke-width="2.4"/><line x1="82" y1="76" x2="98" y2="76" stroke="#F43F5E" stroke-width="2.4"/>`;
+        } else if (equipped.glasses === 'gls_monocle') {
+          accSvg += `<circle cx="108" cy="76" r="10" fill="rgba(251,191,36,0.2)" stroke="#F59E0B" stroke-width="2.4"/><line x1="118" y1="80" x2="122" y2="106" stroke="#F59E0B" stroke-width="1.8"/>`;
+        } else if (equipped.glasses === 'gls_vr') {
+          accSvg += `<rect x="56" y="66" width="68" height="20" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="2.2"/><line x1="68" y1="76" x2="112" y2="76" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>`;
+        } else if (equipped.glasses === 'gls_chain') {
+          accSvg += `<path d="M64 106 Q90 124 116 106" fill="none" stroke="#FBBF24" stroke-width="4" stroke-dasharray="4 2"/><circle cx="90" cy="117" r="5" fill="#F59E0B"/>`;
+        } else if (equipped.glasses === 'gls_blush') {
+          accSvg += `<text x="52" y="64" font-size="14">✨</text><text x="116" y="64" font-size="14">✨</text>`;
+        }
+
+        // Шапки
+        if (equipped.hat === 'hat_crown') {
+          accSvg += `<path d="M72 48 L76 28 L90 39 L104 28 L108 48 Z" fill="#FBBF24" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>`;
+        } else if (equipped.hat === 'hat_cap') {
+          accSvg += `<path d="M58 54 Q90 30 122 54 Z" fill="#3B82F6"/><rect x="56" y="50" width="76" height="7" rx="3.5" fill="#1D4ED8"/>`;
+        } else if (equipped.hat === 'hat_tophat') {
+          accSvg += `<rect x="68" y="22" width="44" height="28" rx="4" fill="#18181B"/><rect x="56" y="46" width="68" height="7" rx="3.5" fill="#18181B"/><rect x="68" y="40" width="44" height="5" fill="#EF4444"/>`;
+        } else if (equipped.hat === 'hat_wizard') {
+          accSvg += `<polygon points="90,12 64,52 116,52" fill="#4F46E5"/><ellipse cx="90" cy="52" rx="34" ry="6" fill="#3730A3"/><text x="84" y="42" font-size="12" fill="#FDE047">★</text>`;
+        } else if (equipped.hat === 'hat_halo') {
+          accSvg += `<ellipse cx="90" cy="28" rx="24" ry="6" fill="none" stroke="#FDE047" stroke-width="4"/>`;
+        } else if (equipped.hat === 'hat_headphones') {
+          accSvg += `<path d="M48 76 C48 36, 132 36, 132 76" fill="none" stroke="#18181B" stroke-width="5"/><rect x="42" y="66" width="11" height="22" rx="5" fill="#F43F5E"/><rect x="127" y="66" width="11" height="22" rx="5" fill="#F43F5E"/>`;
+        }
+      }
+
+      return `
+        <svg viewBox="0 0 180 160" class="${isMini ? 'w-16 h-14' : 'w-44 h-40 drop-shadow-xl'}" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="90" cy="146" rx="46" ry="8" fill="rgba(0,0,0,0.28)"/>
+          ${earsAndTail}
+          <ellipse cx="90" cy="108" rx="44" ry="36" fill="${c1}"/>
+          <ellipse cx="90" cy="115" rx="26" ry="22" fill="${c2}" opacity="0.88"/>
+          <ellipse cx="90" cy="80" rx="42" ry="34" fill="${c1}"/>
+          ${faceExtras}
+          <ellipse cx="62" cy="87" rx="6.5" ry="3.8" fill="#FDA4AF" opacity="0.55"/>
+          <ellipse cx="118" cy="87" rx="6.5" ry="3.8" fill="#FDA4AF" opacity="0.55"/>
+          ${eyes}
+          ${mouth}
+          <ellipse cx="68" cy="138" rx="11" ry="7" fill="${c1}" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+          <ellipse cx="112" cy="138" rx="11" ry="7" fill="${c1}" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
+          ${accSvg}
+        </svg>
+      `;
+    }
+
+    // ---------- Начальные данные приложения ----------
+    const STORAGE_KEY = 'skillset_personal_bot_v3';
+    const TODAY_ISO = '2026-12-07';
+
+    const DEFAULT_TASKS = [
+      { id: 't1', title: 'Подготовить план недели и расставить приоритеты', category: 'Работа', time: '09:30', priority: 'Высокий', done: true, date: '2026-12-07' },
+      { id: 't2', title: 'Сделать расчёт бюджета на декабрь в калькуляторе', category: 'Личное', time: '11:00', priority: 'Высокий', done: true, date: '2026-12-07' },
+      { id: 't3', title: 'Созвон с командой по обновлению интерфейса', category: 'Работа', time: '14:00', priority: 'Средний', done: false, date: '2026-12-07' },
+      { id: 't4', title: 'Записать ключевые идеи после чтения книги', category: 'Учёба', time: '17:30', priority: 'Средний', done: false, date: '2026-12-07' },
+      { id: 't5', title: 'Вечерняя тренировка 40 минут', category: 'Здоровье', time: '19:00', priority: 'Низкий', done: true, date: '2026-12-07' },
+      { id: 't6', title: 'Проверить почту и закрыть мелкие задачи', category: 'Работа', time: '18:00', priority: 'Средний', done: false, date: '2026-12-08' }
+    ];
+
+    const DEFAULT_NOTES = [
+      {
+        id: 'n1',
+        title: 'Идеи для личного бота',
+        body: '1. Объединить ежедневник, заметки, калькулятор и 50 питомцев.\n2. Долгая прокачка питомцев до 100 уровня с рангами.\n3. Магазин одежды, шапок, очков и фонов комнат.',
+        tag: 'Идеи',
+        pinned: true,
+        updatedAt: 'Сегодня, 09:45'
+      },
+      {
+        id: 'n2',
+        title: 'Список покупок на неделю',
+        body: 'Кофе в зёрнах, овсяное молоко, авокадо, лосось, зелёный чай, блокнот А5.',
+        tag: 'Личное',
+        pinned: false,
+        updatedAt: 'Вчера, 19:20'
+      },
+      {
+        id: 'n3',
+        title: 'Заметки со встречи',
+        body: 'Основные метрики утверждены. Дедлайн по прототипу — пятница 18:00.',
+        tag: 'Работа',
+        pinned: false,
+        updatedAt: '5 дек, 15:10'
+      }
+    ];
+
+    const DEFAULT_HISTORY = [
+      { expr: '12500 + 4800', result: '17300' },
+      { expr: '45000 × 0.15', result: '6750' }
+    ];
+
+    function makeDefaultPetState() {
+      return {
+        activePetId: 'cat_scottish',
+        coins: 120,
+        soundOn: true,
+        ownedPets: {
+          cat_scottish: { name: 'Моти', level: 1, xp: 20, totalXp: 20, hunger: 80, happiness: 85, energy: 75, hygiene: 90, sleeping: false }
+        },
+        ownedItems: ['out_bow', 'room_classic'],
+        equipped: { hat: null, outfit: 'out_bow', glasses: null, room: 'room_classic' }
+      };
+    }
+
+    const BASE_WEEK_ACTIVITY = [
+      { label: 'Ср', count: 5 },
+      { label: 'Чт', count: 6 },
+      { label: 'Пт', count: 8 },
+      { label: 'Сб', count: 4 },
+      { label: 'Вс', count: 5 },
+      { label: 'Пн', count: 3, isToday: true }
+    ];
+
+    const THEME_META = {
+      light: { name: 'Светлая', desc: 'Активна светлая монохромная тема' },
+      dark: { name: 'Обсидиан', desc: 'Активна тёмная тема «Обсидиан»' },
+      indigo: { name: 'Индиго', desc: 'Активна деловая тема «Индиго»' },
+      sand: { name: 'Песок', desc: 'Активна мягкая тема «Песок»' },
+      matcha: { name: 'Матча', desc: 'Активна изумрудная тема «Матча»' },
+      sakura: { name: 'Сакура', desc: 'Активна нежная тема «Сакура»' },
+      ocean: { name: 'Океан', desc: 'Активна тёмно-синяя тема «Океан»' },
+      lavender: { name: 'Лаванда', desc: 'Активна тёмная тема «Лаванда»' }
+    };
+
+    let state = {
+      view: 'dashboard',
+      petTab: 'care',
+      shelterCat: 'Все',
+      shelterQuery: '',
+      shopCat: 'hat',
+      theme: 'light',
+      customAccent: null,
+      tasks: structuredClone(DEFAULT_TASKS),
+      notes: structuredClone(DEFAULT_NOTES),
+      calcHistory: structuredClone(DEFAULT_HISTORY),
+      petSystem: makeDefaultPetState(),
+      activeNoteId: 'n1',
+      noteTagFilter: 'Все',
+      dashFilter: 'all',
+      plannerFilter: 'all',
+      searchQuery: '',
+      selectedBarIndex: 5,
+      calendarAnchorDate: new Date(2026, 11, 7),
+      selectedDateIso: TODAY_ISO,
+      calc: {
+        display: '0',
+        firstOperand: null,
+        operator: null,
+        waitingForSecond: false,
+        expression: ''
+      }
+    };
+
+    function getActivePet() {
+      const ps = state.petSystem;
+      if (!ps.ownedPets[ps.activePetId]) {
+        ps.activePetId = Object.keys(ps.ownedPets)[0] || 'cat_scottish';
+      }
+      return ps.ownedPets[ps.activePetId];
+    }
+
+    function getActiveSpec() {
+      return PET_CATALOG.find(p => p.id === state.petSystem.activePetId) || PET_CATALOG[0];
+    }
+
+    let audioCtx = null;
+    function playChime(freq = 580, dur = 0.12) {
+      if (!state.petSystem.soundOn) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + dur);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.theme && THEME_META[parsed.theme]) state.theme = parsed.theme;
+        if (parsed.customAccent) state.customAccent = parsed.customAccent;
+        if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+        if (Array.isArray(parsed.notes) && parsed.notes.length) {
+          state.notes = parsed.notes;
+          state.activeNoteId = parsed.notes[0].id;
+        }
+        if (Array.isArray(parsed.calcHistory)) state.calcHistory = parsed.calcHistory;
+        if (parsed.petSystem && parsed.petSystem.ownedPets) {
+          state.petSystem = { ...makeDefaultPetState(), ...parsed.petSystem };
+        }
+      } catch (_) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          customAccent: state.customAccent,
+          tasks: state.tasks,
+          notes: state.notes,
+          calcHistory: state.calcHistory,
+          petSystem: state.petSystem
+        }));
+      } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    // ---------- Тема и пользовательский акцент ----------
+    function applyCustomAccent(hex) {
+      const root = document.documentElement;
+      if (hex) {
+        root.style.setProperty('--bg-accent', hex);
+        root.style.setProperty('--bg-accent-hover', hex);
+        root.style.setProperty('--bar-selected', hex);
+        root.style.setProperty('--ring-stroke', hex);
+        document.getElementById('customAccentPicker').value = hex;
+      } else {
+        root.style.removeProperty('--bg-accent');
+        root.style.removeProperty('--bg-accent-hover');
+        root.style.removeProperty('--bar-selected');
+        root.style.removeProperty('--ring-stroke');
+      }
+      state.customAccent = hex || null;
+      saveState();
+    }
+
+    function applyTheme(themeKey) {
+      if (!THEME_META[themeKey]) themeKey = 'light';
+      state.theme = themeKey;
+      document.documentElement.setAttribute('data-theme', themeKey);
+      document.getElementById('sidebarThemeDesc').textContent = THEME_META[themeKey].desc;
+
+      const isDark = ['dark', 'ocean', 'lavender'].includes(themeKey);
+      document.getElementById('quickThemeLabel').textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+      document.getElementById('quickThemeIcon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+
+      document.querySelectorAll('.theme-option-btn').forEach(btn => {
+        const active = btn.dataset.setTheme === themeKey;
+        btn.style.borderColor = active ? 'var(--bg-accent)' : 'var(--border-soft)';
+      });
+
+      saveState();
+      lucide.createIcons();
+    }
+
+    // ---------- Питомец, 50 пород и магазин ----------
+    function clamp(n) { return Math.max(0, Math.min(100, Math.round(n))); }
+
+    function getPetMood(p) {
+      if (p.sleeping) return { label: 'Спит', sad: false, speech: 'Zzz... набираюсь сил для долгой прокачки...' };
+      const avg = (p.hunger + p.happiness + p.energy + p.hygiene) / 4;
+      if (p.hunger < 30) return { label: 'Голодный', sad: true, speech: 'Очень хочется перекусить! Покорми меня!' };
+      if (p.energy < 25) return { label: 'Устал', sad: true, speech: 'Глазки слипаются... пора немного поспать!' };
+      if (p.hygiene < 30) return { label: 'Грязный', sad: true, speech: 'Пора принять тёплую ванну с пузырьками!' };
+      if (avg >= 80) return { label: 'Счастлив', sad: false, speech: 'Отличный день! Закрой задачу — получим +45 XP!' };
+      return { label: 'Бодрый', sad: false, speech: 'Я рядом! Заглянем в магазин одежды или питомник?' };
+    }
+
+    function addPetXp(amount) {
+      const p = getActivePet();
+      if (p.level >= 100) return;
+      p.xp += amount;
+      p.totalXp = (p.totalXp || 0) + amount;
+      let needed = xpNeededForLevel(p.level);
+      while (p.xp >= needed && p.level < 100) {
+        p.xp -= needed;
+        p.level += 1;
+        state.petSystem.coins += 30;
+        needed = xpNeededForLevel(p.level);
+        playChime(780, 0.22);
+        spawnPetParticle('⭐');
+        showToast(`${p.name} достиг ${p.level} уровня! (+30 лакомств)`);
+      }
+    }
+
+    function spawnPetParticle(emoji) {
+      const layer = document.getElementById('petFxLayer');
+      if (!layer) return;
+      const el = document.createElement('span');
+      el.className = 'fx-particle';
+      el.textContent = emoji;
+      el.style.left = `${40 + Math.random() * 20}%`;
+      el.style.top = `${45 + Math.random() * 15}%`;
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    function triggerPetBounce() {
+      const wrap = document.getElementById('petAvatarWrap');
+      wrap.classList.remove('pet-jump');
+      void wrap.offsetWidth;
+      wrap.classList.add('pet-jump');
+    }
+
+    function renderPet() {
+      const ps = state.petSystem;
+      const p = getActivePet();
+      const spec = getActiveSpec();
+      const mood = getPetMood(p);
+      const needed = xpNeededForLevel(p.level);
+      const xpPct = p.level >= 100 ? 100 : Math.min(100, Math.round((p.xp / needed) * 100));
+      const rankInfo = getRankInfo(p.level);
+
+      document.getElementById('petNameInput').value = p.name;
+      document.getElementById('petBreedPill').textContent = spec.breed;
+      document.getElementById('petRankPill').textContent = rankInfo.current.name;
+      document.getElementById('petLevelPill').textContent = `Ур. ${p.level} / 100`;
+      document.getElementById('petCoinsPill').textContent = `🍪 ${ps.coins} лакомств`;
+      document.getElementById('petMoodText').textContent = `Настроение: ${mood.label}`;
+      document.getElementById('petXpText').textContent = p.level >= 100 ? 'МАКС. УРОВЕНЬ' : `Опыт: ${p.xp} / ${needed} XP`;
+      document.getElementById('petXpBar').style.width = `${xpPct}%`;
+      document.getElementById('petSpeechBubble').textContent = mood.speech;
+
+      document.getElementById('statHungerVal').textContent = `${p.hunger}%`;
+      document.getElementById('statHungerBar').style.width = `${p.hunger}%`;
+      document.getElementById('statHappyVal').textContent = `${p.happiness}%`;
+      document.getElementById('statHappyBar').style.width = `${p.happiness}%`;
+      document.getElementById('statEnergyVal').textContent = `${p.energy}%`;
+      document.getElementById('statEnergyBar').style.width = `${p.energy}%`;
+      document.getElementById('statHygieneVal').textContent = `${p.hygiene}%`;
+      document.getElementById('statHygieneBar').style.width = `${p.hygiene}%`;
+
+      document.getElementById('petSleepLabel').textContent = p.sleeping ? '☀️ Разбудить' : '🌙 Спать';
+      document.getElementById('petSoundIcon').setAttribute('data-lucide', ps.soundOn ? 'volume-2' : 'volume-x');
+      document.getElementById('petTotalXpText').textContent = `Всего: ${(p.totalXp || p.xp).toLocaleString('ru-RU')} XP`;
+      document.getElementById('petNextRankHint').textContent = rankInfo.next
+        ? `Следующий ранг «${rankInfo.next.name}» на ${rankInfo.next.minLvl} уровне`
+        : 'Достигнут максимальный легендарный ранг!';
+      document.getElementById('petOwnedCountStat').textContent = `${Object.keys(ps.ownedPets).length} / ${PET_CATALOG.length}`;
+      document.getElementById('petItemsCountStat').textContent = `${ps.ownedItems.length} / ${SHOP_ITEMS.length}`;
+
+      // Фон комнаты
+      const stage = document.getElementById('petStage');
+      const roomObj = SHOP_ITEMS.find(i => i.id === ps.equipped.room) || SHOP_ITEMS.find(i => i.id === 'room_classic');
+      stage.className = `${roomObj.cls} relative rounded-2xl h-[290px] flex flex-col items-center justify-center overflow-hidden select-none cursor-pointer text-white`;
+
+      // SVG питомца
+      document.getElementById('petSvgHost').innerHTML = buildPetSVG(spec, ps.equipped, p.sleeping, mood.sad, false);
+
+      // Синхронизация бейджей
+      document.getElementById('sidebarPetBadge').textContent = `Ур. ${p.level}`;
+      document.getElementById('headerCoinsLabel').textContent = String(ps.coins);
+      document.getElementById('kpiPetName').textContent = p.name;
+      document.getElementById('kpiPetMoodBadge').textContent = mood.label;
+      document.getElementById('kpiPetLevel').textContent = `Ур. ${p.level}`;
+      document.getElementById('kpiPetCoins').textContent = `${ps.coins} лакомств`;
+
+      renderShelter();
+      renderShop();
+      lucide.createIcons();
+    }
+
+    function renderShelter() {
+      const ps = state.petSystem;
+      const q = state.shelterQuery.trim().toLowerCase();
+      const filtered = PET_CATALOG.filter(spec => {
+        const catOk = state.shelterCat === 'Все' || spec.cat === state.shelterCat;
+        const qOk = !q || spec.breed.toLowerCase().includes(q) || spec.cat.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      const grid = document.getElementById('shelterGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="col-span-full py-10 text-center text-[13px] text-mut">Питомец не найден</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(spec => {
+        const ownedData = ps.ownedPets[spec.id];
+        const isActive = ps.activePetId === spec.id;
+        return `
+          <button
+            type="button"
+            data-shelter-pet="${spec.id}"
+            class="shelter-pet-card p-3 rounded-2xl border text-center flex flex-col items-center justify-between gap-2 transition cursor-pointer ${isActive ? 'surface-pill' : 'surface-subtle hover:opacity-90'}"
+            style="border-color: ${isActive ? 'var(--bg-accent)' : 'var(--border-soft)'};"
+          >
+            <div class="w-full flex items-center justify-between text-[10px]">
+              <span class="text-mut truncate">${spec.cat.split(' ')[0]}</span>
+              ${ownedData
+                ? `<span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 font-semibold">Ур. ${ownedData.level}</span>`
+                : `<span class="font-semibold text-main">🍪 ${spec.price}</span>`}
+            </div>
+            <div class="my-1">${buildPetSVG(spec, null, false, false, true)}</div>
+            <div class="w-full">
+              <p class="text-[12px] font-semibold text-main truncate">${ownedData ? ownedData.name : spec.breed}</p>
+              <p class="text-[10px] text-sec truncate">${spec.breed}</p>
+            </div>
+            <span class="w-full py-1 rounded-xl text-[11px] font-medium ${isActive ? 'btn-accent' : ownedData ? 'surface-card text-main' : 'btn-primary'}">
+              ${isActive ? 'Выбран' : ownedData ? 'Выбрать' : 'Завести'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.shelter-pet-card').forEach(btn => {
+        btn.addEventListener('click', () => handleShelterPetClick(btn.dataset.shelterPet));
+      });
+    }
+
+    function handleShelterPetClick(petId) {
+      const spec = PET_CATALOG.find(p => p.id === petId);
+      if (!spec) return;
+      const ps = state.petSystem;
+
+      if (ps.ownedPets[petId]) {
+        ps.activePetId = petId;
+        playChime(640, 0.12);
+        showToast(`Активный питомец: ${ps.ownedPets[petId].name}`);
+        switchPetTab('care');
+      } else {
+        if (ps.coins < spec.price) {
+          showToast(`Нужно ${spec.price} лакомств! Выполняйте задачи в ежедневнике.`);
+          return;
+        }
+        ps.coins -= spec.price;
+        ps.ownedPets[petId] = {
+          name: spec.defName,
+          level: 1,
+          xp: 0,
+          totalXp: 0,
+          hunger: 85,
+          happiness: 90,
+          energy: 85,
+          hygiene: 95,
+          sleeping: false
+        };
+        ps.activePetId = petId;
+        playChime(760, 0.18);
+        showToast(`Вы завели питомца: ${spec.breed}!`);
+        switchPetTab('care');
+      }
+      saveState();
+      renderPet();
+    }
+
+    function renderShop() {
+      const ps = state.petSystem;
+      const items = SHOP_ITEMS.filter(i => i.slot === state.shopCat);
+      const grid = document.getElementById('shopGrid');
+
+      grid.innerHTML = items.map(item => {
+        const owned = ps.ownedItems.includes(item.id);
+        const equipped = ps.equipped[item.slot] === item.id;
+        return `
+          <button
+            type="button"
+            data-shop-item="${item.id}"
+            class="shop-item-btn p-4 rounded-2xl border text-left flex flex-col justify-between gap-3 transition cursor-pointer ${equipped ? 'surface-pill' : 'surface-subtle hover:opacity-90'}"
+            style="border-color: ${equipped ? 'var(--bg-accent)' : 'var(--border-soft)'};"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-[26px]">${item.icon}</span>
+              <span class="text-[11px] font-semibold ${equipped ? 'text-emerald-600' : 'text-sec'}">
+                ${equipped ? 'Надето' : owned ? 'В шкафу' : `🍪 ${item.price}`}
+              </span>
+            </div>
+            <div>
+              <p class="text-[13px] font-semibold text-main">${item.name}</p>
+              <span class="inline-block mt-2 px-3 py-1 rounded-full text-[11px] font-medium ${equipped ? 'btn-accent' : owned ? 'surface-card text-main' : 'btn-primary'}">
+                ${equipped ? 'Снять' : owned ? 'Надеть' : 'Купить'}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.shop-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleShopItemClick(btn.dataset.shopItem));
+      });
+    }
+
+    function handleShopItemClick(itemId) {
+      const item = SHOP_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+      const ps = state.petSystem;
+
+      if (ps.ownedItems.includes(itemId)) {
+        if (item.slot === 'room') {
+          ps.equipped.room = itemId;
+        } else {
+          ps.equipped[item.slot] = ps.equipped[item.slot] === itemId ? null : itemId;
+        }
+        playChime(620, 0.1);
+        showToast(ps.equipped[item.slot] === itemId ? `Применено: ${item.name}` : `Снято: ${item.name}`);
+      } else {
+        if (ps.coins < item.price) {
+          showToast(`Недостаточно лакомств (нужно ${item.price})`);
+          return;
+        }
+        ps.coins -= item.price;
+        ps.ownedItems.push(itemId);
+        ps.equipped[item.slot] = itemId;
+        playChime(740, 0.16);
+        showToast(`Куплено и надето: ${item.name}`);
+      }
+      saveState();
+      renderPet();
+    }
+
+    function switchPetTab(tab) {
+      state.petTab = tab;
+      ['care', 'shelter', 'shop'].forEach(t => {
+        document.getElementById(`pet-panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.pet-tab-btn').forEach(b => {
+        const active = b.dataset.petTab === tab;
+        b.className = `pet-tab-btn px-4 py-1.5 rounded-full text-[13px] font-medium cursor-pointer ${active ? 'btn-accent' : 'text-sec hover:text-main'}`;
+      });
+    }
+
+    // ---------- KPI, график и кольцо ----------
+    function renderDashboardMetrics() {
+      const total = state.tasks.length;
+      const completed = state.tasks.filter(t => t.done).length;
+      const remaining = total - completed;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+      const highPriority = state.tasks.filter(t => !t.done && t.priority === 'Высокий').length;
+      const pinnedCount = state.notes.filter(n => n.pinned).length;
+
+      document.getElementById('kpiCompleted').textContent = `${completed} / ${total}`;
+      document.getElementById('kpiCompletedPct').innerHTML = `<i data-lucide="trending-up" class="w-3.5 h-3.5"></i> ${pct}%`;
+      document.getElementById('kpiRemaining').textContent = String(remaining);
+      document.getElementById('kpiHighPriority').textContent = `Важных: ${highPriority}`;
+      document.getElementById('kpiNotesCount').textContent = String(state.notes.length);
+      document.getElementById('kpiPinnedNotes').textContent = `Закреплено: ${pinnedCount}`;
+      document.getElementById('kpiCalcCount').textContent = `Расчётов: ${state.calcHistory.length}`;
+
+      document.getElementById('sidebarTaskBadge').textContent = String(remaining);
+      document.getElementById('sidebarNotesBadge').textContent = String(state.notes.length);
+
+      const circumference = 2 * Math.PI * 28;
+      const offset = circumference * (1 - pct / 100);
+      document.getElementById('progressRing').style.strokeDashoffset = offset.toFixed(2);
+      document.getElementById('ringPercent').textContent = `${pct}%`;
+      document.getElementById('ringSubtext').textContent =
+        pct === 100 ? 'Все задачи выполнены!' :
+        pct >= 50 ? 'Отличный темп' : 'Время закрыть пару задач';
+
+      const barsData = BASE_WEEK_ACTIVITY.map(item =>
+        item.isToday ? { ...item, count: completed } : item
+      );
+      const maxVal = Math.max(10, ...barsData.map(b => b.count));
+      const idx = Math.min(state.selectedBarIndex, barsData.length - 1);
+      document.getElementById('chartSelectedCaption').textContent =
+        `${barsData[idx].label} · выполнено задач: ${barsData[idx].count}`;
+
+      const container = document.getElementById('activityBarsContainer');
+      container.innerHTML = barsData.map((bar, i) => {
+        const heightPct = Math.max(10, Math.round((bar.count / maxVal) * 100));
+        const isSel = i === idx;
+        return `
+          <button
+            type="button"
+            data-bar-idx="${i}"
+            class="bar-trigger group flex flex-col items-center justify-end h-full flex-1 max-w-[54px] focus:outline-none cursor-pointer"
+          >
+            <div class="mb-1.5 px-2 py-0.5 rounded-md dark-sheen-card text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+              ${bar.count}
+            </div>
+            <div class="w-full h-[150px] flex items-end justify-center">
+              <div class="w-7 sm:w-9 rounded-[11px] ${isSel ? 'bar-selected' : 'bar-striped'}" style="height: ${heightPct}%;"></div>
+            </div>
+            <span class="mt-2.5 text-[12px] ${isSel ? 'font-semibold text-main' : 'text-mut'}">${bar.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.bar-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedBarIndex = Number(btn.dataset.barIdx);
+          renderDashboardMetrics();
+        });
+      });
+
+      document.getElementById('plannerProgressLabel').textContent = `${pct}% (${completed} из ${total})`;
+      document.getElementById('plannerProgressBar').style.width = `${pct}%`;
+
+      lucide.createIcons();
+    }
+
+    // ---------- Календарь ----------
+    function renderCalendar() {
+      const anchor = state.calendarAnchorDate;
+      const monthNames = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+      const monthShort = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+      const dayNames = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+      document.getElementById('calMonthTitle').textContent = `${monthNames[anchor.getMonth()]} ${anchor.getFullYear()}`;
+
+      const days = [];
+      for (let offset = -2; offset <= 2; offset++) {
+        const dt = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + offset);
+        const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        days.push({
+          iso,
+          dayName: dayNames[dt.getDay()],
+          dayNum: dt.getDate(),
+          label: `${dayNames[dt.getDay()]}, ${dt.getDate()} ${monthShort[dt.getMonth()]}`
+        });
+      }
+
+      const strip = document.getElementById('calendarStrip');
+      strip.innerHTML = days.map(d => {
+        const isSel = d.iso === state.selectedDateIso;
+        return `
+          <button
+            type="button"
+            data-iso="${d.iso}"
+            data-label="${d.label}"
+            class="cal-day-btn flex flex-col items-center justify-center py-3 rounded-2xl transition cursor-pointer ${
+              isSel ? 'btn-accent shadow-md' : 'text-main hover:opacity-75'
+            }"
+          >
+            <span class="text-[12px] ${isSel ? 'text-white/90 font-medium' : 'text-mut'}">${d.dayName}</span>
+            <span class="mt-2.5 text-[14px] font-semibold">${d.dayNum}</span>
+          </button>
+        `;
+      }).join('');
+
+      const tasksOnDate = state.tasks.filter(t => t.date === state.selectedDateIso);
+      const selectedObj = days.find(d => d.iso === state.selectedDateIso);
+      const labelText = selectedObj ? selectedObj.label : state.selectedDateIso;
+      document.getElementById('calendarDayNote').textContent = `${labelText} · задач на дату: ${tasksOnDate.length}`;
+
+      strip.querySelectorAll('.cal-day-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDateIso = btn.dataset.iso;
+          renderCalendar();
+        });
+      });
+    }
+
+    // ---------- Задачи ----------
+    function toggleTask(id) {
+      const t = state.tasks.find(item => item.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      if (t.done) {
+        state.petSystem.coins += 20;
+        addPetXp(45);
+        playChime(660, 0.14);
+        showToast('Задача выполнена! +20 🍪 и +45 XP питомцу');
+      } else {
+        showToast('Задача возвращена в работу');
+      }
+      saveState();
+      renderAllTasks();
+      renderDashboardMetrics();
+      renderPet();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(item => item.id !== id);
+      saveState();
+      renderAllTasks();
+      renderDashboardMetrics();
+      renderCalendar();
+      showToast('Задача удалена');
+    }
+
+    function addTask({ title, category = 'Работа', time = '12:00', priority = 'Средний' }) {
+      const clean = title.trim();
+      if (!clean) return;
+      state.tasks.unshift({
+        id: 't_' + Date.now(),
+        title: clean,
+        category,
+        time,
+        priority,
+        done: false,
+        date: state.selectedDateIso || TODAY_ISO
+      });
+      saveState();
+      renderAllTasks();
+      renderDashboardMetrics();
+      renderCalendar();
+      showToast('Задача добавлена');
+    }
+
+    function getPriorityBadge(priority) {
+      if (priority === 'Высокий') return 'bg-rose-500/15 text-rose-600';
+      if (priority === 'Средний') return 'surface-pill text-main';
+      return 'bg-emerald-500/15 text-emerald-600';
+    }
+
+    function renderAllTasks() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const dashFiltered = state.tasks.filter(t => {
+        const fMatch = state.dashFilter === 'all' || (state.dashFilter === 'done' ? t.done : !t.done);
+        const qMatch = !q || t.title.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
+        return fMatch && qMatch;
+      });
+
+      const tbody = document.getElementById('dashboardTasksBody');
+      if (dashFiltered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-7 text-center text-[13px] text-mut">Задач не найдено</td></tr>`;
+      } else {
+        tbody.innerHTML = dashFiltered.slice(0, 6).map(t => `
+          <tr class="transition hover:opacity-90">
+            <td class="py-3.5 pr-4">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="checkbox" data-toggle-task="${t.id}" ${t.done ? 'checked' : ''} class="w-4 h-4 rounded accent-zinc-700 cursor-pointer" />
+                <span class="${t.done ? 'line-through text-mut' : 'font-medium text-main'}">${t.title}</span>
+              </label>
+            </td>
+            <td class="py-3.5 px-4 text-sec text-[13px]">${t.category}</td>
+            <td class="py-3.5 px-4 text-sec font-mono text-[13px]">${t.time}</td>
+            <td class="py-3.5 px-4">
+              <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-medium ${getPriorityBadge(t.priority)}">${t.priority}</span>
+            </td>
+            <td class="py-3.5 pl-4 text-right">
+              <span class="inline-block px-4 py-1 rounded-full text-[12px] font-medium ${t.done ? 'btn-accent' : 'surface-pill'}">
+                ${t.done ? 'Готово' : 'В работе'}
+              </span>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const plannerFiltered = state.tasks.filter(t => {
+        const fMatch = state.plannerFilter === 'all' || (state.plannerFilter === 'done' ? t.done : !t.done);
+        const qMatch = !q || t.title.toLowerCase().includes(q) || t.category.toLowerCase().includes(q);
+        return fMatch && qMatch;
+      });
+
+      const listEl = document.getElementById('plannerTasksList');
+      if (plannerFiltered.length === 0) {
+        listEl.innerHTML = `<div class="py-10 text-center text-[13px] text-mut">Список задач пуст. Добавьте новую задачу выше.</div>`;
+      } else {
+        listEl.innerHTML = plannerFiltered.map(t => `
+          <div class="surface-subtle border rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-[200px]">
+              <input type="checkbox" data-toggle-task="${t.id}" ${t.done ? 'checked' : ''} class="w-4 h-4 rounded accent-zinc-700 cursor-pointer" />
+              <div>
+                <p class="text-[14px] ${t.done ? 'line-through text-mut' : 'font-medium text-main'}">${t.title}</p>
+                <p class="text-[12px] text-mut mt-0.5">${t.category} · ${t.time} · ${t.date}</p>
+              </div>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-medium ${getPriorityBadge(t.priority)}">${t.priority}</span>
+              <button type="button" data-delete-task="${t.id}" class="p-1.5 rounded-lg text-mut hover:text-rose-500 transition cursor-pointer" aria-label="Удалить задачу">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('[data-toggle-task]').forEach(cb => {
+        cb.addEventListener('change', () => toggleTask(cb.dataset.toggleTask));
+      });
+      document.querySelectorAll('[data-delete-task]').forEach(btn => {
+        btn.addEventListener('click', () => deleteTask(btn.dataset.deleteTask));
+      });
+
+      lucide.createIcons();
+    }
+
+    // ---------- Заметки ----------
+    function renderNotes() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const sorted = [...state.notes].sort((a, b) => Number(b.pinned) - Number(a.pinned));
+      const filtered = sorted.filter(n => {
+        const tagOk = state.noteTagFilter === 'Все' || n.tag === state.noteTagFilter;
+        const qOk = !q || n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q);
+        return tagOk && qOk;
+      });
+
+      const list = document.getElementById('notesList');
+      if (filtered.length === 0) {
+        list.innerHTML = `<p class="py-8 text-center text-[13px] text-mut">Заметок не найдено</p>`;
+      } else {
+        list.innerHTML = filtered.map(n => {
+          const active = n.id === state.activeNoteId;
+          return `
+            <button
+              type="button"
+              data-select-note="${n.id}"
+              class="w-full text-left p-3.5 rounded-2xl border transition cursor-pointer ${active ? 'surface-pill' : 'surface-subtle hover:opacity-90'}"
+              style="border-color: ${active ? 'var(--bg-accent)' : 'var(--border-soft)'};"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[14px] font-semibold text-main truncate">${n.title || 'Без названия'}</p>
+                ${n.pinned ? '<i data-lucide="pin" class="w-3.5 h-3.5 text-sec shrink-0"></i>' : ''}
+              </div>
+              <p class="text-[12px] text-sec line-clamp-2 mt-1">${n.body || 'Пустая заметка...'}</p>
+              <div class="flex items-center justify-between mt-2 text-[11px] text-mut">
+                <span>${n.tag}</span>
+                <span>${n.updatedAt}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      list.querySelectorAll('[data-select-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeNoteId = btn.dataset.selectNote;
+          renderNotes();
+        });
+      });
+
+      const current = state.notes.find(n => n.id === state.activeNoteId) || state.notes[0];
+      const titleInput = document.getElementById('noteTitleInput');
+      const bodyInput = document.getElementById('noteBodyInput');
+      const tagSelect = document.getElementById('noteTagSelect');
+
+      if (current) {
+        state.activeNoteId = current.id;
+        titleInput.value = current.title;
+        bodyInput.value = current.body;
+        tagSelect.value = current.tag;
+        document.getElementById('pinNoteLabel').textContent = current.pinned ? 'Открепить' : 'Закрепить';
+        document.getElementById('noteMetaStats').textContent = `${current.body.length} симв.`;
+        document.getElementById('noteUpdatedAt').textContent = `Обновлено: ${current.updatedAt}`;
+      } else {
+        titleInput.value = '';
+        bodyInput.value = '';
+        document.getElementById('noteMetaStats').textContent = '0 симв.';
+      }
+
+      lucide.createIcons();
+    }
+
+    function updateCurrentNote() {
+      const current = state.notes.find(n => n.id === state.activeNoteId);
+      if (!current) return;
+      current.title = document.getElementById('noteTitleInput').value;
+      current.body = document.getElementById('noteBodyInput').value;
+      current.tag = document.getElementById('noteTagSelect').value;
+      current.updatedAt = 'Только что';
+      document.getElementById('noteMetaStats').textContent = `${current.body.length} симв.`;
+      document.getElementById('noteUpdatedAt').textContent = 'Сохранено';
+      saveState();
+      renderNotes();
+      renderDashboardMetrics();
+    }
+
+    // ---------- Калькулятор ----------
+    function renderCalc() {
+      document.getElementById('calcDisplay').textContent = state.calc.display.replace('.', ',');
+      document.getElementById('calcExpression').textContent = state.calc.expression;
+
+      const histEl = document.getElementById('calcHistoryList');
+      if (state.calcHistory.length === 0) {
+        histEl.innerHTML = `<p class="py-8 text-center text-[13px] text-mut">История пуста</p>`;
+      } else {
+        histEl.innerHTML = state.calcHistory.map((h, i) => `
+          <button type="button" data-hist-idx="${i}" class="w-full text-right p-3 rounded-xl surface-subtle border hover:opacity-85 transition cursor-pointer">
+            <p class="text-[12px] text-mut">${h.expr}</p>
+            <p class="text-[16px] font-semibold text-main mt-0.5">= ${h.result}</p>
+          </button>
+        `).join('');
+
+        histEl.querySelectorAll('[data-hist-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = state.calcHistory[Number(btn.dataset.histIdx)];
+            state.calc.display = String(item.result).replace(',', '.');
+            state.calc.waitingForSecond = false;
+            renderCalc();
+          });
+        });
+      }
+    }
+
+    function compute(a, b, op) {
+      if (op === '+') return a + b;
+      if (op === '-') return a - b;
+      if (op === '*') return a * b;
+      if (op === '/') return b === 0 ? 'Ошибка' : a / b;
+      return b;
+    }
+
+    function formatNum(n) {
+      if (n === 'Ошибка' || !Number.isFinite(n)) return 'Ошибка';
+      return String(Number(n.toFixed(8)));
+    }
+
+    function handleCalcAction(type, val) {
+      const c = state.calc;
+      const opSymbols = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+
+      if (type === 'clear') {
+        state.calc = { display: '0', firstOperand: null, operator: null, waitingForSecond: false, expression: '' };
+      } else if (type === 'num') {
+        if (c.display === 'Ошибка') c.display = '0';
+        if (c.waitingForSecond) {
+          c.display = val;
+          c.waitingForSecond = false;
+        } else {
+          c.display = c.display === '0' ? val : c.display + val;
+        }
+      } else if (type === 'dot') {
+        if (c.waitingForSecond) {
+          c.display = '0.';
+          c.waitingForSecond = false;
+        } else if (!c.display.includes('.')) {
+          c.display += '.';
+        }
+      } else if (type === 'backspace') {
+        c.display = c.display.length > 1 ? c.display.slice(0, -1) : '0';
+      } else if (type === 'sign') {
+        if (c.display !== '0' && c.display !== 'Ошибка') {
+          c.display = c.display.startsWith('-') ? c.display.slice(1) : '-' + c.display;
+        }
+      } else if (type === 'percent') {
+        const num = parseFloat(c.display);
+        if (!Number.isNaN(num)) c.display = formatNum(num / 100);
+      } else if (type === 'op') {
+        const inputVal = parseFloat(c.display);
+        if (Number.isNaN(inputVal)) return;
+        if (c.firstOperand === null) {
+          c.firstOperand = inputVal;
+        } else if (c.operator && !c.waitingForSecond) {
+          const res = compute(c.firstOperand, inputVal, c.operator);
+          c.display = formatNum(res);
+          c.firstOperand = res === 'Ошибка' ? null : Number(c.display);
+        }
+        c.operator = val;
+        c.waitingForSecond = true;
+        c.expression = `${c.firstOperand ?? 0} ${opSymbols[val]}`;
+      } else if (type === 'equals') {
+        if (c.operator && c.firstOperand !== null) {
+          const second = parseFloat(c.display);
+          const expr = `${c.firstOperand} ${opSymbols[c.operator]} ${second}`;
+          const res = formatNum(compute(c.firstOperand, second, c.operator));
+          c.display = res;
+          c.expression = `${expr} =`;
+          c.firstOperand = null;
+          c.operator = null;
+          c.waitingForSecond = true;
+          if (res !== 'Ошибка') {
+            state.calcHistory.unshift({ expr, result: res.replace('.', ',') });
+            if (state.calcHistory.length > 12) state.calcHistory.pop();
+            saveState();
+            renderDashboardMetrics();
+          }
+        }
+      }
+      renderCalc();
+    }
+
+    // ---------- Навигация ----------
+    function switchView(viewName) {
+      state.view = viewName;
+      const titles = {
+        dashboard: 'Обзор',
+        planner: 'Ежедневник',
+        notes: 'Заметки',
+        calculator: 'Калькулятор',
+        pet: 'Питомец'
+      };
+      document.getElementById('pageTitle').textContent = titles[viewName] || 'Обзор';
+      Object.keys(titles).forEach(k => {
+        document.getElementById(`view-${k}`).classList.toggle('hidden', k !== viewName);
+      });
+      document.querySelectorAll('.nav-btn[data-nav]').forEach(btn => {
+        btn.classList.toggle('nav-item-active', btn.dataset.nav === viewName);
+      });
+      closeMobileSidebar();
+      lucide.createIcons();
+    }
+
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.add('hidden');
+    }
+
+    // ---------- События ----------
+    document.getElementById('openSidebarBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebarBackdrop').classList.remove('hidden');
+    });
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+    document.getElementById('sidebarBackdrop').addEventListener('click', closeMobileSidebar);
+    document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('dashboard'));
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.nav));
+    });
+
+    document.getElementById('openPlannerFromChart').addEventListener('click', () => switchView('planner'));
+    document.getElementById('goToPlannerBtn').addEventListener('click', () => switchView('planner'));
+    document.getElementById('goToNotesBtn').addEventListener('click', () => switchView('notes'));
+    document.getElementById('headerCalcBtn').addEventListener('click', () => switchView('calculator'));
+    document.getElementById('headerPetBtn').addEventListener('click', () => switchView('pet'));
+    document.getElementById('kpiPetCardBtn').addEventListener('click', () => switchView('pet'));
+
+    // Подвкладки питомца
+    document.querySelectorAll('.pet-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchPetTab(btn.dataset.petTab));
+    });
+
+    document.querySelectorAll('.shelter-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.shelterCat = btn.dataset.shelterCat;
+        document.querySelectorAll('.shelter-cat-btn').forEach(b => {
+          const active = b.dataset.shelterCat === state.shelterCat;
+          b.className = `shelter-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium cursor-pointer ${active ? 'btn-accent' : 'surface-input text-sec'}`;
+        });
+        renderShelter();
+      });
+    });
+
+    document.getElementById('shelterSearchInput').addEventListener('input', (e) => {
+      state.shelterQuery = e.target.value;
+      renderShelter();
+    });
+
+    document.querySelectorAll('.shop-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.shopCat = btn.dataset.shopCat;
+        document.querySelectorAll('.shop-cat-btn').forEach(b => {
+          const active = b.dataset.shopCat === state.shopCat;
+          b.className = `shop-cat-btn px-3.5 py-1.5 rounded-full text-[12px] font-medium cursor-pointer ${active ? 'btn-accent' : 'surface-input text-sec'}`;
+        });
+        renderShop();
+      });
+    });
+
+    // Темы
+    const themeModal = document.getElementById('themeModal');
+    const openThemeModal = () => themeModal.classList.remove('hidden');
+    document.getElementById('openThemeModalBtn').addEventListener('click', openThemeModal);
+    document.getElementById('headerThemeBtn').addEventListener('click', openThemeModal);
+    document.getElementById('closeThemeModal').addEventListener('click', () => themeModal.classList.add('hidden'));
+
+    document.querySelectorAll('.theme-option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyCustomAccent(null);
+        applyTheme(btn.dataset.setTheme);
+        showToast(`Тема: ${THEME_META[btn.dataset.setTheme].name}`);
+      });
+    });
+
+    document.querySelectorAll('.accent-swatch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyCustomAccent(btn.dataset.accentSwatch);
+        showToast('Акцентный цвет обновлён');
+      });
+    });
+    document.getElementById('customAccentPicker').addEventListener('input', (e) => applyCustomAccent(e.target.value));
+    document.getElementById('resetAccentBtn').addEventListener('click', () => {
+      applyCustomAccent(null);
+      showToast('Акцент темы сброшен');
+    });
+
+    document.getElementById('quickThemeCycleBtn').addEventListener('click', () => {
+      const next = ['dark', 'ocean', 'lavender'].includes(state.theme) ? 'light' : 'dark';
+      applyCustomAccent(null);
+      applyTheme(next);
+      showToast(`Тема: ${THEME_META[next].name}`);
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      state.tasks = structuredClone(DEFAULT_TASKS);
+      state.notes = structuredClone(DEFAULT_NOTES);
+      state.calcHistory = structuredClone(DEFAULT_HISTORY);
+      state.petSystem = makeDefaultPetState();
+      state.activeNoteId = state.notes[0].id;
+      saveState();
+      renderAllTasks();
+      renderDashboardMetrics();
+      renderCalendar();
+      renderNotes();
+      renderCalc();
+      renderPet();
+      showToast('Демо-данные восстановлены');
+    });
+
+    // События ухода за питомцем
+    document.getElementById('petNameInput').addEventListener('input', (e) => {
+      const p = getActivePet();
+      p.name = e.target.value.trim() || getActiveSpec().defName;
+      saveState();
+      document.getElementById('kpiPetName').textContent = p.name;
+      renderShelter();
+    });
+
+    document.getElementById('petSoundToggleBtn').addEventListener('click', () => {
+      state.petSystem.soundOn = !state.petSystem.soundOn;
+      saveState();
+      renderPet();
+    });
+
+    const patPet = () => {
+      const p = getActivePet();
+      if (p.sleeping) { showToast(`${p.name} спит... разбудите, чтобы погладить`); return; }
+      p.happiness = clamp(p.happiness + 10);
+      addPetXp(6);
+      triggerPetBounce();
+      spawnPetParticle('❤️');
+      playChime(620, 0.12);
+      saveState();
+      renderPet();
+    };
+    document.getElementById('petStage').addEventListener('click', patPet);
+    document.getElementById('petPatBtn').addEventListener('click', patPet);
+
+    document.getElementById('petFeedBtn').addEventListener('click', () => {
+      const p = getActivePet();
+      if (p.sleeping) { showToast('Сначала разбудите питомца'); return; }
+      if (state.petSystem.coins < 10) { showToast('Мало лакомств! Поиграйте или закройте задачу'); return; }
+      state.petSystem.coins -= 10;
+      p.hunger = clamp(p.hunger + 28);
+      p.happiness = clamp(p.happiness + 8);
+      addPetXp(12);
+      triggerPetBounce();
+      spawnPetParticle('🐟');
+      playChime(520, 0.14);
+      saveState();
+      renderPet();
+    });
+
+    document.getElementById('petPlayBtn').addEventListener('click', () => {
+      const p = getActivePet();
+      if (p.sleeping) { showToast('Питомец спит!'); return; }
+      if (p.energy < 15) { showToast('Питомец устал, пора поспать'); return; }
+      p.energy = clamp(p.energy - 14);
+      p.hunger = clamp(p.hunger - 8);
+      p.happiness = clamp(p.happiness + 22);
+      state.petSystem.coins += 12;
+      addPetXp(16);
+      triggerPetBounce();
+      spawnPetParticle('🎾');
+      playChime(700, 0.14);
+      saveState();
+      renderPet();
+    });
+
+    document.getElementById('petWashBtn').addEventListener('click', () => {
+      const p = getActivePet();
+      if (p.sleeping) { showToast('Сначала разбудите питомца'); return; }
+      p.hygiene = clamp(p.hygiene + 35);
+      p.happiness = clamp(p.happiness + 5);
+      addPetXp(10);
+      triggerPetBounce();
+      spawnPetParticle('🫧');
+      playChime(580, 0.12);
+      saveState();
+      renderPet();
+    });
+
+    document.getElementById('petSleepBtn').addEventListener('click', () => {
+      const p = getActivePet();
+      p.sleeping = !p.sleeping;
+      if (p.sleeping) spawnPetParticle('💤');
+      playChime(p.sleeping ? 380 : 620, 0.15);
+      saveState();
+      renderPet();
+    });
+
+    clearInterval(window.__petTick);
+    window.__petTick = setInterval(() => {
+      const p = getActivePet();
+      if (p.sleeping) {
+        p.energy = clamp(p.energy + 8);
+        p.hunger = clamp(p.hunger - 1);
+        if (p.energy >= 100) p.sleeping = false;
+      } else {
+        p.hunger = clamp(p.hunger - 2);
+        p.energy = clamp(p.energy - 1);
+        p.hygiene = clamp(p.hygiene - 1);
+        if (p.hunger < 25 || p.hygiene < 25) p.happiness = clamp(p.happiness - 2);
+      }
+      saveState();
+      renderPet();
+    }, 12000);
+
+    // Фильтры задач
+    document.querySelectorAll('.dash-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.dashFilter = btn.dataset.dashFilter;
+        document.querySelectorAll('.dash-filter-btn').forEach(b => {
+          const active = b.dataset.dashFilter === state.dashFilter;
+          b.className = `dash-filter-btn px-4 py-1.5 rounded-full text-[13px] font-medium transition cursor-pointer ${
+            active ? 'btn-accent shadow-xs' : 'surface-card text-sec hover:text-main shadow-[0_1px_2px_rgba(0,0,0,0.03)]'
+          }`;
+        });
+        renderAllTasks();
+      });
+    });
+
+    document.querySelectorAll('.planner-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.plannerFilter = btn.dataset.plannerFilter;
+        document.querySelectorAll('.planner-filter-btn').forEach(b => {
+          const active = b.dataset.plannerFilter === state.plannerFilter;
+          b.className = `planner-filter-btn px-3 py-1 rounded-full text-[12px] font-medium cursor-pointer ${active ? 'btn-accent' : 'text-sec'}`;
+        });
+        renderAllTasks();
+      });
+    });
+
+    document.getElementById('quickTaskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('quickTaskInput');
+      const priority = document.getElementById('quickTaskPriority').value;
+      addTask({ title: input.value, priority });
+      input.value = '';
+    });
+
+    document.getElementById('plannerTaskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('plannerTitleInput');
+      addTask({
+        title: title.value,
+        category: document.getElementById('plannerCategoryInput').value,
+        time: document.getElementById('plannerTimeInput').value || '12:00',
+        priority: document.getElementById('plannerPriorityInput').value
+      });
+      title.value = '';
+    });
+
+    document.getElementById('calPrevBtn').addEventListener('click', () => {
+      state.calendarAnchorDate = new Date(state.calendarAnchorDate.getFullYear(), state.calendarAnchorDate.getMonth(), state.calendarAnchorDate.getDate() - 5);
+      renderCalendar();
+    });
+    document.getElementById('calNextBtn').addEventListener('click', () => {
+      state.calendarAnchorDate = new Date(state.calendarAnchorDate.getFullYear(), state.calendarAnchorDate.getMonth(), state.calendarAnchorDate.getDate() + 5);
+      renderCalendar();
+    });
+
+    const searchInput = document.getElementById('globalSearch');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    searchInput.addEventListener('input', () => {
+      state.searchQuery = searchInput.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      renderAllTasks();
+      renderNotes();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderAllTasks();
+      renderNotes();
+    });
+
+    document.getElementById('newNoteBtn').addEventListener('click', () => {
+      const newNote = {
+        id: 'n_' + Date.now(),
+        title: 'Новая заметка',
+        body: '',
+        tag: state.noteTagFilter === 'Все' ? 'Идеи' : state.noteTagFilter,
+        pinned: false,
+        updatedAt: 'Только что'
+      };
+      state.notes.unshift(newNote);
+      state.activeNoteId = newNote.id;
+      saveState();
+      renderNotes();
+      renderDashboardMetrics();
+      document.getElementById('noteTitleInput').focus();
+    });
+
+    document.getElementById('noteTitleInput').addEventListener('input', updateCurrentNote);
+    document.getElementById('noteBodyInput').addEventListener('input', updateCurrentNote);
+    document.getElementById('noteTagSelect').addEventListener('change', updateCurrentNote);
+
+    document.getElementById('pinNoteBtn').addEventListener('click', () => {
+      const n = state.notes.find(item => item.id === state.activeNoteId);
+      if (!n) return;
+      n.pinned = !n.pinned;
+      saveState();
+      renderNotes();
+      renderDashboardMetrics();
+      showToast(n.pinned ? 'Заметка закреплена' : 'Заметка откреплена');
+    });
+
+    document.getElementById('deleteNoteBtn').addEventListener('click', () => {
+      state.notes = state.notes.filter(item => item.id !== state.activeNoteId);
+      state.activeNoteId = state.notes[0]?.id || null;
+      saveState();
+      renderNotes();
+      renderDashboardMetrics();
+      showToast('Заметка удалена');
+    });
+
+    document.querySelectorAll('.note-tag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.noteTagFilter = btn.dataset.noteTag;
+        document.querySelectorAll('.note-tag-btn').forEach(b => {
+          const active = b.dataset.noteTag === state.noteTagFilter;
+          b.className = `note-tag-btn px-3 py-1 rounded-full text-[11px] font-medium cursor-pointer ${active ? 'btn-accent' : 'surface-input text-sec'}`;
+        });
+        renderNotes();
+      });
+    });
+
+    document.querySelectorAll('[data-calc]').forEach(btn => {
+      btn.addEventListener('click', () => handleCalcAction(btn.dataset.calc, btn.dataset.val));
+    });
+
+    document.getElementById('clearCalcHistoryBtn').addEventListener('click', () => {
+      state.calcHistory = [];
+      saveState();
+      renderCalc();
+      renderDashboardMetrics();
+      showToast('История расчётов очищена');
+    });
+
+    document.getElementById('saveCalcToNoteBtn').addEventListener('click', () => {
+      const expr = state.calc.expression || 'Результат расчёта';
+      const res = state.calc.display.replace('.', ',');
+      const note = {
+        id: 'n_' + Date.now(),
+        title: `Расчёт: ${res}`,
+        body: `${expr} ${res}`,
+        tag: 'Расчёты',
+        pinned: false,
+        updatedAt: 'Только что'
+      };
+      state.notes.unshift(note);
+      state.activeNoteId = note.id;
+      saveState();
+      renderNotes();
+      renderDashboardMetrics();
+      showToast('Результат сохранён в заметки');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (state.view !== 'calculator') return;
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (/^[0-9]$/.test(e.key)) handleCalcAction('num', e.key);
+      else if (['+', '-', '*', '/'].includes(e.key)) handleCalcAction('op', e.key);
+      else if (e.key === '.' || e.key === ',') handleCalcAction('dot');
+      else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); handleCalcAction('equals'); }
+      else if (e.key === 'Backspace') handleCalcAction('backspace');
+      else if (e.key === 'Escape') handleCalcAction('clear');
+    });
+
+    // ---------- Инициализация ----------
+    loadSavedState();
+    applyTheme(state.theme);
+    if (state.customAccent) applyCustomAccent(state.customAccent);
+    renderAllTasks();
+    renderDashboardMetrics();
+    renderCalendar();
+    renderNotes();
+    renderCalc();
+    renderPet();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
